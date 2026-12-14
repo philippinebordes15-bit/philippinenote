@@ -6,17 +6,18 @@
   <title>PhilippineNote</title>
   <style>
     :root {
-      --bg: #f3f6fc;
+      --bg: #eef2f7;
       --card: #ffffff;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
+      --pronote: #0f766e;
+      --pronote-dark: #115e59;
+      --accent: #2563eb;
       --success: #16a34a;
       --warning: #d97706;
       --danger: #dc2626;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 14px;
+      --border: #cbd5e1;
+      --radius: 16px;
     }
 
     * {
@@ -36,38 +37,38 @@
       display: none !important;
     }
 
-    /* Écran de connexion */
+    /* CONNEXION */
     .auth-wrapper {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #38bdf8 100%);
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 60%, #38bdf8 100%);
     }
 
     .auth-card {
       background: var(--card);
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       padding: 32px;
-      border-radius: 20px;
+      border-radius: 22px;
       box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
     }
 
     .brand-badge {
       display: inline-block;
-      background: #dbeafe;
-      color: var(--primary-dark);
+      background: #ccfbf1;
+      color: var(--pronote-dark);
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
 
     .auth-card h1 {
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       margin-bottom: 6px;
     }
 
@@ -88,9 +89,9 @@
       margin-bottom: 6px;
     }
 
-    input, select, textarea {
+    input, select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 0.95rem;
@@ -98,14 +99,9 @@
       color: var(--text);
     }
 
-    input[type="checkbox"] {
-      width: auto;
-      margin-right: 6px;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(37, 99, 235, 0.25);
-      border-color: var(--primary);
+    input:focus, select:focus {
+      outline: 2px solid rgba(15, 118, 110, 0.25);
+      border-color: var(--pronote);
     }
 
     button {
@@ -119,13 +115,13 @@
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: var(--pronote);
       color: #fff;
       width: 100%;
     }
 
     .btn-primary:hover {
-      background: var(--primary-dark);
+      background: var(--pronote-dark);
     }
 
     .btn-auto {
@@ -168,14 +164,14 @@
       border: 1px dashed #cbd5e1;
       padding: 12px;
       border-radius: 10px;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--muted);
       margin-top: 16px;
     }
 
-    /* En-tête de l'application */
+    /* EN-TÊTE PRONOTE */
     header {
-      background: #1e293b;
+      background: var(--pronote);
       color: #fff;
       padding: 14px 24px;
       display: flex;
@@ -195,37 +191,28 @@
     }
 
     .logo {
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       font-weight: 800;
-      letter-spacing: -0.3px;
     }
 
     .role-pill {
-      font-size: 0.78rem;
-      padding: 4px 10px;
+      font-size: 0.8rem;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .sync-pill {
-      font-size: 0.76rem;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(37, 99, 235, 0.35);
-      color: #bfdbfe;
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
       font-size: 0.85rem;
     }
 
-    /* Contenu principal */
+    /* CONTENU */
     .container {
-      max-width: 1180px;
+      max-width: 1140px;
       margin: 24px auto;
       padding: 0 18px 48px;
     }
@@ -241,7 +228,7 @@
       background: var(--card);
       padding: 18px;
       border-radius: var(--radius);
-      border: 1px solid var(--border);
+      border: 1px solid #e2e8f0;
     }
 
     .kpi-label {
@@ -255,22 +242,6 @@
       font-weight: 800;
     }
 
-    .kpi-sub {
-      font-size: 0.82rem;
-      margin-top: 4px;
-      color: var(--muted);
-    }
-
-    .goal-above {
-      color: var(--success);
-      font-weight: 700;
-    }
-
-    .goal-below {
-      color: var(--warning);
-      font-weight: 700;
-    }
-
     .tabs {
       display: flex;
       gap: 8px;
@@ -281,48 +252,35 @@
     .tab-btn {
       background: var(--card);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid #e2e8f0;
       padding: 10px 16px;
       border-radius: 10px;
       font-weight: 600;
     }
 
     .tab-btn.active {
-      background: var(--primary);
+      background: var(--pronote);
       color: #fff;
-      border-color: var(--primary);
+      border-color: var(--pronote);
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
       gap: 18px;
     }
 
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid #e2e8f0;
       border-radius: var(--radius);
       padding: 20px;
       margin-bottom: 18px;
     }
 
-    .card-header-flex {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
     .card h2 {
       font-size: 1.15rem;
-      margin-bottom: 10px;
-    }
-
-    .card-header-flex h2 {
-      margin-bottom: 0;
+      margin-bottom: 14px;
     }
 
     .row-form {
@@ -331,14 +289,6 @@
       gap: 10px;
       margin-bottom: 10px;
       align-items: center;
-    }
-
-    .checkbox-inline {
-      display: flex;
-      align-items: center;
-      font-size: 0.85rem;
-      font-weight: 500;
-      margin-bottom: 0;
     }
 
     table {
@@ -350,7 +300,7 @@
     th, td {
       text-align: left;
       padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #e2e8f0;
     }
 
     th {
@@ -359,90 +309,104 @@
       text-transform: uppercase;
     }
 
-    .badge-ok {
-      background: #dcfce7;
-      color: var(--success);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .badge-todo {
-      background: #fef3c7;
-      color: var(--warning);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .badge-parent {
-      background: #e0e7ff;
-      color: #3730a3;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .badge-exempt {
-      background: #f1f5f9;
-      color: #475569;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-    }
-
+    /* DEVOIRS & CASE FAIT */
     .task-item {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px;
-      border: 1px solid var(--border);
+      padding: 14px;
+      border: 1px solid #e2e8f0;
       border-radius: 12px;
       margin-bottom: 10px;
-      background: #fafcff;
+      background: #f8fafc;
     }
 
     .task-item.done {
-      opacity: 0.75;
-      background: #f8fafc;
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fait-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .done-checkbox {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--success);
+      cursor: pointer;
     }
 
     .task-title {
       font-weight: 700;
+      font-size: 1rem;
     }
 
     .task-item.done .task-title {
       text-decoration: line-through;
-    }
-
-    .task-meta {
-      font-size: 0.82rem;
       color: var(--muted);
     }
 
-    /* Zone Jeux & Arcade */
+    .task-meta {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .badge-ok {
+      background: #dcfce7;
+      color: var(--success);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-todo {
+      background: #fef3c7;
+      color: var(--warning);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* ZONE JEUX */
     .lock-banner {
       background: #fef2f2;
-      border: 1px solid #fecaca;
+      border: 2px solid #fecaca;
       color: #991b1b;
-      padding: 16px;
-      border-radius: 14px;
+      padding: 20px;
+      border-radius: 16px;
       margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .lock-banner h3 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
     }
 
     .unlock-banner {
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
       color: #166534;
-      padding: 16px;
+      padding: 14px 18px;
       border-radius: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      font-weight: 600;
     }
 
     .game-selector {
@@ -455,7 +419,7 @@
     .game-tab {
       background: #f1f5f9;
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid #e2e8f0;
       padding: 9px 14px;
       border-radius: 10px;
       font-weight: 700;
@@ -463,14 +427,14 @@
     }
 
     .game-tab.active {
-      background: #1e293b;
+      background: var(--pronote);
       color: #fff;
-      border-color: #1e293b;
+      border-color: var(--pronote);
     }
 
     .game-stage {
       background: #f8fafc;
-      border: 1px solid var(--border);
+      border: 1px solid #e2e8f0;
       border-radius: 16px;
       padding: 20px;
     }
@@ -492,7 +456,7 @@
       font-size: 0.92rem;
     }
 
-    /* Snake */
+    /* SNAKE */
     #snakeCanvas {
       background: #0f172a;
       border-radius: 12px;
@@ -503,17 +467,17 @@
 
     .dpad {
       display: grid;
-      grid-template-columns: repeat(3, 52px);
+      grid-template-columns: repeat(3, 54px);
       gap: 6px;
       justify-content: center;
       margin-top: 8px;
     }
 
     .dpad button {
-      width: 52px;
-      height: 44px;
+      width: 54px;
+      height: 46px;
       padding: 0;
-      font-size: 1rem;
+      font-size: 1.05rem;
     }
 
     /* 2048 */
@@ -553,7 +517,7 @@
     .tile-1024 { background: #38bdf8; color: #fff; font-size: 0.98rem; }
     .tile-2048 { background: #2563eb; color: #fff; font-size: 0.98rem; }
 
-    /* Memory */
+    /* MEMORY */
     .memory-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(66px, 84px));
@@ -576,7 +540,7 @@
     .mem-card.flipped, .mem-card.matched {
       background: #ffffff;
       color: #0f172a;
-      border: 2px solid var(--primary);
+      border: 2px solid var(--pronote);
     }
 
     .mem-card.matched {
@@ -584,13 +548,13 @@
       background: #f0fdf4;
     }
 
-    /* Calcul mental */
+    /* CALCUL MENTAL */
     .math-box {
       text-align: center;
       padding: 18px;
       background: #fff;
       border-radius: 14px;
-      border: 1px solid var(--border);
+      border: 1px solid #e2e8f0;
       max-width: 420px;
       margin: 0 auto;
     }
@@ -614,7 +578,7 @@
       font-weight: 700;
     }
 
-    /* Puissance 4 */
+    /* PUISSANCE 4 */
     .c4-board {
       display: grid;
       grid-template-columns: repeat(7, 48px);
@@ -636,50 +600,35 @@
 
     .c4-red { background: #ef4444; }
     .c4-yellow { background: #facc15; }
-
-    .note-box {
-      width: 100%;
-      min-height: 95px;
-      margin-top: 8px;
-    }
-
-    @media print {
-      header, .tabs, #addGradeForm, #addTaskForm, .no-print, .btn-danger {
-        display: none !important;
-      }
-      body { background: #fff; }
-      .tab-panel { display: block !important; }
-      .card { break-inside: avoid; box-shadow: none; }
-    }
   </style>
 </head>
 <body>
 
-  <!-- ÉCRAN DE CONNEXION -->
+  <!-- CONNEXION -->
   <div id="authScreen" class="auth-wrapper">
     <div class="auth-card">
-      <div class="brand-badge">Espace Élève &amp; Parents</div>
+      <div class="brand-badge">PhilippineNote • Espace Élève &amp; Parents</div>
       <h1>PhilippineNote</h1>
-      <p class="subtitle">Connecte-toi avec une adresse Gmail et un mot de passe.</p>
+      <p class="subtitle">Connecte-toi avec ton adresse Gmail et ton mot de passe.</p>
 
       <div id="authError" class="error-msg hidden"></div>
 
       <form id="loginForm">
         <div class="form-group">
           <label for="loginEmail">Adresse Gmail</label>
-          <input type="email" id="loginEmail" placeholder="philippinebordes15@gmail.com" required />
+          <input type="email" id="loginEmail" value="philippinebordes15@gmail.com" required />
         </div>
 
         <div class="form-group">
           <label for="loginPassword">Mot de passe</label>
-          <input type="password" id="loginPassword" placeholder="••••••••" required />
+          <input type="password" id="loginPassword" placeholder="Entre ton mot de passe" required />
         </div>
 
         <div class="form-group">
-          <label for="loginRole">Type de connexion</label>
+          <label for="loginRole">Profil</label>
           <select id="loginRole">
-            <option value="eleve">Élève (Philippine — notes, devoirs, jeux)</option>
-            <option value="parent">Parent (consultation, ajout, validation devoirs)</option>
+            <option value="Élève (Philippine)">Élève (Philippine)</option>
+            <option value="Parents">Parents</option>
           </select>
         </div>
 
@@ -687,75 +636,60 @@
       </form>
 
       <div class="info-box">
-        <strong>Identifiants configurés :</strong><br />
-        • Élève : <code>philippinebordes15@gmail.com</code> / <code>philippinenote2015</code><br />
-        • Parent : <code>parent.philippine@gmail.com</code> / <code>philippinenote2015</code><br />
-        <em>Modifiables dans « Réglages » après connexion.</em>
+        <strong>Identifiants :</strong><br />
+        • Gmail : <code>philippinebordes15@gmail.com</code><br />
+        • Mot de passe : <code>philounote2015</code>
       </div>
     </div>
   </div>
 
-  <!-- APPLICATION PRINCIPALE -->
+  <!-- APPLICATION -->
   <div id="appScreen" class="hidden">
     <header>
       <div class="header-left">
         <div class="logo">PhilippineNote</div>
         <span id="currentRoleBadge" class="role-pill"></span>
-        <span id="syncStatusBadge" class="sync-pill">Mode Local</span>
       </div>
       <div class="header-right">
         <span id="currentUserEmail"></span>
-        <button id="syncNowBtn" class="btn-secondary btn-small no-print hidden">Synchro Cloud</button>
-        <button id="exportCsvBtn" class="btn-secondary btn-small no-print">Export CSV</button>
-        <button id="printPdfBtn" class="btn-secondary btn-small no-print">Imprimer / PDF</button>
-        <button id="logoutBtn" class="btn-secondary btn-small no-print">Déconnexion</button>
+        <button id="logoutBtn" class="btn-secondary btn-small">Déconnexion</button>
       </div>
     </header>
 
     <main class="container">
-      <!-- Indicateurs clés -->
+      <!-- INDICATEURS -->
       <section class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-label">Moyenne Générale (MG)</div>
           <div id="kpiMG" class="kpi-value">-- / 20</div>
-          <div id="kpiGoalDiff" class="kpi-sub"></div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Travail à faire restant</div>
+          <div class="kpi-label">Devoirs pas cochés « Fait »</div>
           <div id="kpiTasks" class="kpi-value">0</div>
-          <div id="kpiTasksSub" class="kpi-sub"></div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Zone Arcade (5 jeux)</div>
+          <div class="kpi-label">5 Mini-Jeux</div>
           <div id="kpiGames" class="kpi-value">--</div>
-          <div id="kpiGamesRule" class="kpi-sub"></div>
         </div>
       </section>
 
-      <!-- Navigation -->
-      <nav class="tabs no-print">
+      <!-- ONGLETS -->
+      <nav class="tabs">
         <button class="tab-btn active" data-tab="notesTab">Notes &amp; Moyennes</button>
         <button class="tab-btn" data-tab="tasksTab">Travail à faire</button>
-        <button class="tab-btn" data-tab="gamesTab">Arcade (5 jeux)</button>
-        <button class="tab-btn" data-tab="settingsTab">Réglages &amp; Accès Parents</button>
+        <button class="tab-btn" data-tab="gamesTab">Jeux (5 jeux)</button>
       </nav>
 
       <!-- ONGLET 1 : NOTES & MOYENNES -->
       <section id="notesTab" class="tab-panel">
         <div class="card">
-          <div class="card-header-flex">
-            <h2>Ajouter une note</h2>
-            <span id="mgMethodLabel" class="task-meta"></span>
-          </div>
+          <h2>Ajouter une note</h2>
           <form id="addGradeForm" class="row-form">
             <input type="text" id="gradeSubject" placeholder="Matière (ex. Maths)" required />
-            <input type="text" id="gradeTitle" placeholder="Évaluation (ex. Contrôle)" required />
-            <input type="number" id="gradeValue" placeholder="Note obtenue" min="0" step="0.25" required />
-            <input type="number" id="gradeMax" placeholder="Barème (ex. 20)" min="1" step="0.5" value="20" required />
-            <input type="number" id="gradeCoeff" placeholder="Coeff (ex. 1)" min="0.5" max="10" step="0.5" value="1" required />
-            <label class="checkbox-inline">
-              <input type="checkbox" id="gradeExempt" /> Hors moyenne (DM/bonus)
-            </label>
+            <input type="text" id="gradeTitle" placeholder="Contrôle / Devoir" required />
+            <input type="number" id="gradeValue" placeholder="Note" min="0" step="0.25" required />
+            <input type="number" id="gradeMax" placeholder="Sur (ex. 20)" min="1" step="0.5" value="20" required />
+            <input type="number" id="gradeCoeff" placeholder="Coeff" min="0.5" max="10" step="0.5" value="1" required />
             <button type="submit" class="btn-primary">Ajouter</button>
           </form>
         </div>
@@ -776,15 +710,15 @@
           </div>
 
           <div class="card">
-            <h2>Notes saisies</h2>
+            <h2>Notes enregistrées</h2>
             <table>
               <thead>
                 <tr>
                   <th>Matière</th>
                   <th>Évaluation</th>
-                  <th>Note (éq. /20)</th>
+                  <th>Note</th>
                   <th>Coeff</th>
-                  <th class="no-print"></th>
+                  <th></th>
                 </tr>
               </thead>
               <tbody id="gradesListBody"></tbody>
@@ -803,8 +737,117 @@
             <select id="taskSlot">
               <option value="Vendredi soir">Vendredi soir</option>
               <option value="Samedi matin">Samedi matin</option>
-              <option value="Samedi après-midi">Samedi après-midi</option>
+              <option value="Samedi dans la journée">Samedi dans la journée</option>
               <option value="Samedi soir">Samedi soir</option>
               <option value="Dimanche matin">Dimanche matin</option>
-              <option value="Dimanche après-midi">Dimanche après-midi
+              <option value="Dimanche dans la journée">Dimanche dans la journée</option>
+              <option value="Semaine">En semaine</option>
+            </select>
+            <input type="date" id="taskDate" required />
+            <button type="submit" class="btn-primary">Ajouter</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Travail à faire — coche « Fait » pour débloquer les 5 jeux</h2>
+          <div id="tasksContainer"></div>
+        </div>
+      </section>
+
+      <!-- ONGLET 3 : 5 MINI-JEUX -->
+      <section id="gamesTab" class="tab-panel hidden">
+        <div id="gamesLockBanner" class="lock-banner hidden">
+          <h3>🔒 Jeux bloqués !</h3>
+          <p id="gamesLockReason">Tu dois cocher la case « Fait » sur tous tes devoirs pour jouer.</p>
+        </div>
+
+        <div id="gamesUnlockBanner" class="unlock-banner hidden">
+          ✅ Tous tes devoirs ont la case « Fait » cochée ! Les 5 jeux sont débloqués.
+        </div>
+
+        <div id="gamesContent" class="card">
+          <div class="game-selector">
+            <button class="game-tab active" data-game="snakeGame">1. Snake</button>
+            <button class="game-tab" data-game="g2048Game">2. 2048</button>
+            <button class="game-tab" data-game="memoryGame">3. Memory</button>
+            <button class="game-tab" data-game="mathGame">4. Calcul Mental</button>
+            <button class="game-tab" data-game="c4Game">5. Puissance 4</button>
+          </div>
+
+          <!-- JEU 1 : SNAKE -->
+          <div id="snakeGame" class="game-panel game-stage">
+            <div class="game-topbar">
+              <h3>Snake</h3>
+              <div class="game-hud">
+                <span>Score : <span id="snakeScore">0</span></span>
+                <span>Record : <span id="snakeBest">0</span></span>
+                <button id="snakeRestartBtn" class="btn-secondary btn-small">Rejouer</button>
+              </div>
+            </div>
+            <p id="snakeStatus" class="task-meta" style="text-align:center; margin-bottom:8px;">
+              Flèches du clavier ou boutons ci-dessous.
+            </p>
+            <canvas id="snakeCanvas" width="320" height="320"></canvas>
+            <div class="dpad">
+              <div></div>
+              <button class="btn-secondary" onclick="setSnakeDir(0,-1)">↑</button>
+              <div></div>
+              <button class="btn-secondary" onclick="setSnakeDir(-1,0)">←</button>
+              <button class="btn-secondary" onclick="setSnakeDir(0,1)">↓</button>
+              <button class="btn-secondary" onclick="setSnakeDir(1,0)">→</button>
+            </div>
+          </div>
+
+          <!-- JEU 2 : 2048 -->
+          <div id="g2048Game" class="game-panel game-stage hidden">
+            <div class="game-topbar">
+              <h3>2048</h3>
+              <div class="game-hud">
+                <span>Score : <span id="g2048Score">0</span></span>
+                <span>Record : <span id="g2048Best">0</span></span>
+                <button id="g2048RestartBtn" class="btn-secondary btn-small">Nouvelle grille</button>
+              </div>
+            </div>
+            <p id="g2048Status" class="task-meta" style="text-align:center; margin-bottom:8px;">
+              Fusionne les mêmes chiffres avec les flèches ou les boutons.
+            </p>
+            <div id="g2048Grid" class="grid-2048"></div>
+            <div class="dpad">
+              <div></div>
+              <button class="btn-secondary" onclick="move2048('up')">↑</button>
+              <div></div>
+              <button class="btn-secondary" onclick="move2048('left')">←</button>
+              <button class="btn-secondary" onclick="move2048('down')">↓</button>
+              <button class="btn-secondary" onclick="move2048('right')">→</button>
+            </div>
+          </div>
+
+          <!-- JEU 3 : MEMORY -->
+          <div id="memoryGame" class="game-panel game-stage hidden">
+            <div class="game-topbar">
+              <h3>Memory (8 paires)</h3>
+              <div class="game-hud">
+                <span>Coups : <span id="memMoves">0</span></span>
+                <span>Temps : <span id="memTime">0</span>s</span>
+                <button id="memRestartBtn" class="btn-secondary btn-small">Mélanger</button>
+              </div>
+            </div>
+            <p id="memStatus" class="task-meta" style="text-align:center;">
+              Retrouve toutes les paires de cartes !
+            </p>
+            <div id="memoryGrid" class="memory-grid"></div>
+          </div>
+
+          <!-- JEU 4 : CALCUL MENTAL -->
+          <div id="mathGame" class="game-panel game-stage hidden">
+            <div class="game-topbar">
+              <h3>Calcul Mental Chrono (30 s)</h3>
+              <div class="game-hud">
+                <span>Temps : <span id="mathTime">30</span>s</span>
+                <span>Score : <span id="mathScore">0</span></span>
+                <span>Record : <span id="mathBest">0</span></span>
+              </div>
+            </div>
+            <div class="math
+              
     
