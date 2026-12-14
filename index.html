@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhilippineNote</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --text: #1e293b;
+      --muted: #64748b;
+      --warn: #d97706;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    h2 { margin-top: 0; font-size: 1.15rem; }
+    input, select, button {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--primary-hover); }
+    button.secondary { background: #e2e8f0; color: var(--text); }
+    button.danger { background: #fee2e2; color: #b91c1c; padding: 6px 10px; font-size: 0.85rem; }
+    .row-form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .row-form input, .row-form select { flex: 1 1 140px; }
+    .mg-box {
+      background: #eef2ff;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .mg-value { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .done-text { text-decoration: line-through; color: var(--muted); }
+    .badge {
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+    .locked-box {
+      background: #fffbeb;
+      border: 1px dashed var(--warn);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .unlocked-box {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    #game-arena {
+      margin-top: 14px;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    #target-btn {
+      margin-top: 12px;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 800;
+      padding: 12px 20px;
+    }
+    .msg { margin-top: 10px; font-size: 0.9rem; color: var(--primary); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">PhilippineNote</div>
+    <div id="user-bar" class="hidden">
+      <span id="user-email" class="badge"></span>
+      <button class="secondary" onclick="logout()">Déconnexion</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="mode-notice" class="card"></div>
+
+    <!-- Connexion / Inscription -->
+    <section id="auth-section" class="card" style="max-width: 440px; margin: 32px auto;">
+      <h2>Connexion (Gmail + mot de passe)</h2>
+      <p style="color: var(--muted); font-size: 0.9rem;">
+        Connecte-toi avec ton adresse Gmail et ton mot de passe (ou crée un compte).
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <input id="auth-email" type="email" placeholder="exemple@gmail.com" required />
+        <input id="auth-password" type="password" placeholder="Mot de passe (6 caractères min.)" required />
+        <button onclick="login()">Se connecter</button>
+        <button class="secondary" onclick="signup()">Créer un compte</button>
+      </div>
+      <div id="auth-msg" class="msg"></div>
+    </section>
+
+    <!-- Application principale -->
+    <main id="app-section" class="hidden">
+      <div class="grid-2">
+        <!-- Notes et moyennes -->
+        <section class="card">
+          <h2>Notes &amp; Moyenne Générale (MG)</h2>
+          <div class="mg-box">
+            <div>
+              <div style="font-size: 0.85rem; color: var(--muted);">Moyenne Générale</div>
+              <div id="moyennes-matieres" style="font-size: 0.85rem; margin-top: 4px;">Aucune note</div>
+            </div>
+            <div class="mg-value" id="mg-display">-- / 20</div>
+          </div>
+
+          <form class="row-form" onsubmit="addNote(event)">
+            <input id="note-matiere" type="text" placeholder="Matière (ex. Maths)" required />
+            <input id="note-val" type="number" step="0.25" min="0" max="20" placeholder="Note /20" required />
+            <input id="note-coef" type="number" step="0.5" min="0.5" value="1" placeholder="Coef" required />
+            <button type="submit">+ Note</button>
+          </form>
+
+          <div id="notes-list"></div>
+        </section>
+
+        <!-- Travail à faire -->
+        <section class="card">
+          <h2>Travail à faire (créneaux)</h2>
+          <form class="row-form" onsubmit="addDevoir(event)">
+            <input id="devoir-titre" type="text" placeholder="Travail (ex. Exercices p. 42)" required />
+            <input id="devoir-matiere" type="text" placeholder="Matière" required />
+            <select id="devoir-creneau">
+              <option value="Vendredi soir">Vendredi soir</option>
+              <option value="Samedi matin">Samedi matin</option>
+              <option value="Samedi journée">Samedi journée</option>
+              <option value="Dimanche après-midi">Dimanche après-midi</option>
+              <option value="Autre créneau">Autre créneau</option>
+            </select>
+            <button type="submit">+ Devoir</button>
+          </form>
+
+          <div id="devoirs-list"></div>
+        </section>
+      </div>
+
+      <!-- Mini-jeux débloquables -->
+      <section class="card">
+        <h2>Mini-jeux (débloqués après les devoirs)</h2>
+        <div id="games-locked" class="locked-box">
+          <strong>Jeux verrouillés 🔒</strong>
+          <p id="games-status" style="margin: 8px 0 0; color: var(--muted);"></p>
+        </div>
+
+        <div id="games-unlocked" class="unlocked-box hidden">
+          <strong>Tous les devoirs sont terminés — Jeux débloqués 🎉</strong>
+          <div id="game-arena">
+            <div>Mini-jeu : <strong>Clic Rapide</strong> (clique le plus vite possible en 10 secondes)</div>
+            <div style="margin-top: 8px;">Score : <span id="game-score">0</span> | Temps : <span id="game-time">10</span>s</div>
+            <button id="target-btn" onclick="startOrHitGame()">Démarrer / Cliquer !</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Remplace TON_PROJECT_REF par l'identifiant de ton projet Supabase
+    const SUPABASE_URL = "https://TON_PROJECT_REF.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_Ab_NwiwcdwzqN0DzIgvOMw_IGpEDV3B";
+
+    const isDemo = SUPABASE_URL.includes("TON_PROJECT_REF");
+    const sb = isDemo ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let currentUser = null;
+    let notes = [];
+    let devoirs = [];
+
+    document.getElementById("mode-notice").innerHTML = isDemo
+      ? "<strong>URL à compléter :</strong> remplace <code>TON_PROJECT_REF</code> par l'identifiant de ton projet Supabase dans le code pour activer la base en ligne."
+      : "<strong>Connecté à Supabase :</strong> tes notes, devoirs et connexions sont synchronisés.";
+
+    async function init() {
+      if (isDemo) {
+        currentUser = { id: "demo-user", email: "philippine.demo@gmail.com" };
+        notes = JSON.parse(localStorage.getItem("pn_notes") || "[]");
+        devoirs = JSON.parse(localStorage.getItem("pn_devoirs") || "[]");
+        showApp();
+        renderAll();
+        return;
+      }
+
+      const { data: { session } } = await sb.auth.getSession();
+      handleSession(session);
+
+      sb.auth.onAuthStateChange((_event, session) => {
+        handleSession(session);
+      });
+    }
+
+    function handleSession(session) {
+      currentUser = session ? session.user : null;
+      if (currentUser) {
+        showApp();
+        loadData();
+      } else {
+        showAuth();
+      }
+    }
+
+    function showAuth() {
+      document.getElementById("user-bar").classList.add("hidden");
+      document.getElementById("app-section").classList.add("hidden");
+      document.getElementById("auth-section").classList.remove("hidden");
+    }
+
+    function showApp() {
+      document.getElementById("auth-section").classList.add("hidden");
+      document.getElementById("app-section").classList.remove("hidden");
+      document.getElementById("user-bar").classList.remove("hidden");
+      document.getElementById("user-email").textContent = currentUser.email;
+    }
+
+    async function login() {
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      const msg = document.getElementById("auth-msg");
+      if (isDemo) return showApp();
+
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      msg.textContent = error ? "Erreur : " + error.message : "Connexion réussie.";
+    }
+
+    async function signup() {
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      const msg = document.getElementById("auth-msg");
+      if (isDemo) return showApp();
+
+      const { error } = await sb.auth.signUp({ email, password });
+      msg.textContent = error
+        ? "Erreur : " + error.message
+        : "Compte créé. Vérifie ta boîte Gmail si la confirmation est activée.";
+    }
+
+    async function logout() {
+      if (!isDemo) await sb.auth.signOut();
+      showAuth();
+    }
+
+    async function loadData() {
+      if (isDemo) return renderAll();
+
+      const [resNotes, resDevoirs] = await Promise.all([
+        sb.from("notes").select("*").order("created_at", { ascending: false }),
+        sb.from("devoirs").select("*").order("created_at", { ascending: false })
+      ]);
+
+      notes = resNotes.data || [];
+      devoirs = resDevoirs.data || [];
+      renderAll();
+    }
+
+    async function addNote(e) {
+      e.preventDefault();
+      const matiere = document.getElementById("note-matiere").value.trim();
+      const note = parseFloat(document.getElementById("note-val").value);
+      const coef = parseFloat(document.getElementById("note-coef").value);
+
+      if (isDemo) {
+        notes.unshift({ id: crypto.randomUUID(), matiere, note, coef });
+        localStorage.setItem("pn_notes", JSON.stringify(notes));
+        e.target.reset();
+        return renderAll();
+      }
+
+      const { data, error } = await sb
+        .from("notes")
+        .insert({ user_id: currentUser.id, matiere, note, coef })
+        .select()
+        .single();
+
+      if (!error && data) {
+        notes.unshift(data);
+        e.target.reset();
+        renderAll();
+      }
+    }
+
+    async function deleteNote(id) {
+      if (isDemo) {
+        notes = notes.filter(n => n.id !== id);
+        localStorage.setItem("pn_notes", JSON.stringify(notes));
+        return renderAll();
+      }
+      await sb.from("notes").delete().eq("id", id);
+      notes = notes.filter(n => n.id !== id);
+      renderAll();
+    }
+
+    async function addDevoir(e) {
+      e.preventDefault();
+      const titre = document.getElementById("devoir-titre").value.trim();
+      const matiere = document.getElementById("devoir-matiere").value.trim();
+      const creneau = document.getElementById("devoir-creneau").value;
+
+      if (isDemo) {
+        devoirs.unshift({ id: crypto.randomUUID(), titre, matiere, creneau, fait: false });
+        localStorage.setItem("pn_devoirs", JSON.stringify(devoirs));
+        e.target.reset();
+        return renderAll();
+      }
+
+      const { data, error } = await sb
+        .from("devoirs")
+        .insert({ user_id: currentUser.id, titre, matiere, creneau, fait: false })
+        .select()
+        .single();
+
+      if (!error && data) {
+        devoirs.unshift(data);
+        e.target.reset();
+        renderAll();
+      }
+    }
+
+    async function toggleDevoir(id, fait) {
+      if (isDemo) {
+        devoirs = devoirs.map(d => d.id === id ? { ...d, fait } : d);
+        localStorage.setItem("pn_devoirs", JSON.stringify(devoirs));
+        return renderAll();
+      }
+      await sb.from("devoirs").update({ fait }).eq("id", id);
+      devoirs = devoirs.map(d => d.id === id ? { ...d, fait } : d);
+      renderAll();
+    }
+
+    async function deleteDevoir(id) {
+      if (isDemo) {
+        devoirs = devoirs.filter(d => d.id !== id);
+        localStorage.setItem("pn_devoirs", JSON.stringify(devoirs));
+        return renderAll();
+      }
+      await sb.from("devoirs").delete().eq("id", id);
+      devoirs = devoirs.filter(d => d.id !== id);
+      renderAll();
+    }
+
+    function renderAll() {
+      renderNotesAndAverages();
+      renderDevoirs();
+      renderGamesLock();
+    }
+
+    function renderNotesAndAverages() {
+      const list = document.getElementById("notes-list");
+      list.innerHTML = notes.map(n => `
+        <div class="item">
+          <div>
+            <strong>${escapeHtml(n.matiere)}</strong> — <span>${Number(n.note).toFixed(2)}/20</span>
+            <span class="badge">coef ${n.coef}</span>
+          </div>
+          <button class="danger" onclick="deleteNote('${n.id}')">Suppr.</button>
+        </div>
+      `).join("") || "<p style='color:var(--muted)'>Aucune note enregistrée.</p>";
+
+      if (!notes.length) {
+        document.getElementById("mg-display").textContent = "-- / 20";
+        document.getElementById("moyennes-matieres").textContent = "Aucune note";
+        return;
+      }
+
+      const bySubject = {};
+      let totalWeighted = 0;
+      let totalCoef = 0;
+
+      for (const n of notes) {
+        const val = Number(n.note);
+        const c = Number(n.coef);
+        totalWeighted += val * c;
+        totalCoef += c;
+        if (!bySubject[n.matiere]) bySubject[n.matiere] = { sum: 0, coef: 0 };
+        bySubject[n.matiere].sum += val * c;
+        bySubject[n.matiere].coef += c;
+      }
+
+      const mg = (totalWeighted / totalCoef).toFixed(2);
+      document.getElementById("mg-display").textContent = `${mg} / 20`;
+
+      const resume = Object.entries(bySubject)
+        .map(([mat, s]) => `${escapeHtml(mat)} : ${(s.sum / s.coef).toFixed(2)}`)
+        .join(" • ");
+      document.getElementById("moyennes-matieres").textContent = resume;
+    }
+
+    function renderDevoirs() {
+      const list = document.getElementById("devoirs-list");
+      list.innerHTML = devoirs.map(d => `
+        <div class="item">
+          <label style="display:flex; align-items:center; gap:10px; flex:1; cursor:pointer;">
+            <input type="checkbox" ${d.fait ? "checked" : ""} onchange="toggleDevoir('${d.id}', this.checked)" />
+            <span class="${d.fait ? "done-text" : ""}">
+              <strong>${escapeHtml(d.titre)}</strong> <span class="badge">${escapeHtml(d.matiere)}</span>
+              <span class="badge">${escapeHtml(d.creneau)}</span>
+            </span>
+          </label>
+          <button class="danger" onclick="deleteDevoir('${d.id}')">Suppr.</button>
+        </div>
+      `).join("") || "<p style='color:var(--muted)'>Aucun devoir prévu.</p>";
+    }
+
+    function renderGamesLock() {
+      const remaining = devoirs.filter(d => !d.fait).length;
+      const unlocked = devoirs.length > 0 && remaining === 0;
+
+      document.getElementById("games-locked").classList.toggle("hidden", unlocked);
+      document.getElementById("games-unlocked").classList.toggle("hidden", !unlocked);
+
+      if (!unlocked) {
+        document.getElementById("games-status").textContent = devoirs.length === 0
+          ? "Ajoute au moins un devoir puis coche-le comme terminé pour débloquer les jeux."
+          : `Il reste ${remaining} devoir(s) à terminer avant de pouvoir jouer.`;
+      }
+    }
+
+    let gameTimer = null;
+    let gameScore = 0;
+    let gameTime = 10;
+
+    function startOrHitGame() {
+      if (!gameTimer) {
+        gameScore = 0;
+        gameTime = 10;
+        document.getElementById("game-score").textContent = gameScore;
+        document.getElementById("game-time").textContent = gameTime;
+        gameTimer = setInterval(() => {
+          gameTime -= 1;
+          document.getElementById("game-time").textContent = gameTime;
+          if (gameTime <= 0) {
+            clearInterval(gameTimer);
+            gameTimer = null;
+            alert("Partie terminée ! Score final : " + gameScore);
+          }
+        }, 1000);
+      } else {
+        gameScore += 1;
+        document.getElementById("game-score").textContent = gameScore;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    init();
+  </script>
+</body>
+</html>
