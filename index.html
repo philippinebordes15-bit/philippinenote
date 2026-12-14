@@ -4,205 +4,1031 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PhilippineNote</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f3f6fc;
       --card: #ffffff;
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --text: #1e293b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --text: #0f172a;
       --muted: #64748b;
-      --warn: #d97706;
       --border: #e2e8f0;
+      --radius: 14px;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Écran de connexion */
+    .auth-wrapper {
+      min-height: 100vh;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .brand { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
-    .container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      justify-content: center;
       padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #38bdf8 100%);
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
-    h2 { margin-top: 0; font-size: 1.15rem; }
-    input, select, button {
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 0.95rem;
+
+    .auth-card {
+      background: var(--card);
+      width: 100%;
+      max-width: 440px;
+      padding: 32px;
+      border-radius: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
     }
-    button {
-      background: var(--primary);
-      color: #fff;
-      border: none;
+
+    .brand-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .auth-card h1 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .auth-card p.subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
       font-weight: 600;
-      cursor: pointer;
+      margin-bottom: 6px;
     }
-    button:hover { background: var(--primary-hover); }
-    button.secondary { background: #e2e8f0; color: var(--text); }
-    button.danger { background: #fee2e2; color: #b91c1c; padding: 6px 10px; font-size: 0.85rem; }
-    .row-form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    .row-form input, .row-form select { flex: 1 1 140px; }
-    .mg-box {
-      background: #eef2ff;
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    .mg-value { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
-    .item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+
+    input, select, textarea {
+      width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      margin-bottom: 8px;
-      gap: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
     }
-    .done-text { text-decoration: line-through; color: var(--muted); }
-    .badge {
+
+    input[type="checkbox"] {
+      width: auto;
+      margin-right: 6px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(37, 99, 235, 0.25);
+      border-color: var(--primary);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-auto {
+      width: auto;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    /* En-tête de l'application */
+    header {
+      background: #1e293b;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .role-pill {
       font-size: 0.78rem;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: #f1f5f9;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .sync-pill {
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.35);
+      color: #bfdbfe;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    /* Contenu principal */
+    .container {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 18px 48px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      margin-top: 4px;
       color: var(--muted);
     }
-    .locked-box {
-      background: #fffbeb;
-      border: 1px dashed var(--warn);
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
+
+    .goal-above {
+      color: var(--success);
+      font-weight: 700;
     }
-    .unlocked-box {
+
+    .goal-below {
+      color: var(--warning);
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card-header-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .card-header-flex h2 {
+      margin-bottom: 0;
+    }
+
+    .row-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .checkbox-inline {
+      display: flex;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .badge-ok {
+      background: #dcfce7;
+      color: var(--success);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-todo {
+      background: #fef3c7;
+      color: var(--warning);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-parent {
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-exempt {
+      background: #f1f5f9;
+      color: #475569;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .task-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #fafcff;
+    }
+
+    .task-item.done {
+      opacity: 0.75;
+      background: #f8fafc;
+    }
+
+    .task-title {
+      font-weight: 700;
+    }
+
+    .task-item.done .task-title {
+      text-decoration: line-through;
+    }
+
+    .task-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Zone Jeux & Arcade */
+    .lock-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .unlock-banner {
       background: #f0fdf4;
-      border: 1px solid #86efac;
-      border-radius: 12px;
+      border: 1px solid #bbf7d0;
+      color: #166534;
       padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 18px;
     }
-    #game-arena {
-      margin-top: 14px;
+
+    .game-selector {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .game-tab {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .game-tab.active {
+      background: #1e293b;
+      color: #fff;
+      border-color: #1e293b;
+    }
+
+    .game-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .game-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .game-hud {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Snake */
+    #snakeCanvas {
       background: #0f172a;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto 12px;
+      max-width: 100%;
+    }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 52px);
+      gap: 6px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .dpad button {
+      width: 52px;
+      height: 44px;
+      padding: 0;
+      font-size: 1rem;
+    }
+
+    /* 2048 */
+    .grid-2048 {
+      display: grid;
+      grid-template-columns: repeat(4, 74px);
+      gap: 8px;
+      background: #334155;
+      padding: 10px;
+      border-radius: 14px;
+      width: fit-content;
+      margin: 0 auto 14px;
+    }
+
+    .tile-2048 {
+      width: 74px;
+      height: 74px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.3rem;
+      background: #475569;
+      color: #f8fafc;
+    }
+
+    .tile-2 { background: #e2e8f0; color: #0f172a; }
+    .tile-4 { background: #cbd5e1; color: #0f172a; }
+    .tile-8 { background: #fdba74; color: #7c2d12; }
+    .tile-16 { background: #fb923c; color: #fff; }
+    .tile-32 { background: #f87171; color: #fff; }
+    .tile-64 { background: #ef4444; color: #fff; }
+    .tile-128 { background: #fde047; color: #713f12; font-size: 1.1rem; }
+    .tile-256 { background: #facc15; color: #713f12; font-size: 1.1rem; }
+    .tile-512 { background: #eab308; color: #fff; font-size: 1.1rem; }
+    .tile-1024 { background: #38bdf8; color: #fff; font-size: 0.98rem; }
+    .tile-2048 { background: #2563eb; color: #fff; font-size: 0.98rem; }
+
+    /* Memory */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(66px, 84px));
+      gap: 10px;
+      justify-content: center;
+      margin: 12px auto;
+    }
+
+    .mem-card {
+      height: 78px;
+      font-size: 1.75rem;
+      background: #1e293b;
       color: #fff;
       border-radius: 12px;
-      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mem-card.flipped, .mem-card.matched {
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid var(--primary);
+    }
+
+    .mem-card.matched {
+      border-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    /* Calcul mental */
+    .math-box {
       text-align: center;
+      padding: 18px;
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      max-width: 420px;
+      margin: 0 auto;
     }
-    #target-btn {
-      margin-top: 12px;
-      background: #22c55e;
-      color: #052e16;
+
+    .math-question {
+      font-size: 2.1rem;
       font-weight: 800;
-      padding: 12px 20px;
+      margin: 10px 0 14px;
     }
-    .msg { margin-top: 10px; font-size: 0.9rem; color: var(--primary); }
-    .hidden { display: none; }
+
+    .math-input-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .math-input-row input {
+      max-width: 150px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    /* Puissance 4 */
+    .c4-board {
+      display: grid;
+      grid-template-columns: repeat(7, 48px);
+      gap: 6px;
+      background: #1d4ed8;
+      padding: 10px;
+      border-radius: 14px;
+      width: fit-content;
+      margin: 10px auto;
+    }
+
+    .c4-cell {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      padding: 0;
+    }
+
+    .c4-red { background: #ef4444; }
+    .c4-yellow { background: #facc15; }
+
+    .note-box {
+      width: 100%;
+      min-height: 95px;
+      margin-top: 8px;
+    }
+
+    @media print {
+      header, .tabs, #addGradeForm, #addTaskForm, .no-print, .btn-danger {
+        display: none !important;
+      }
+      body { background: #fff; }
+      .tab-panel { display: block !important; }
+      .card { break-inside: avoid; box-shadow: none; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">PhilippineNote</div>
-    <div id="user-bar" class="hidden">
-      <span id="user-email" class="badge"></span>
-      <button class="secondary" onclick="logout()">Déconnexion</button>
-    </div>
-  </header>
 
-  <div class="container">
-    <div id="mode-notice" class="card"></div>
+  <!-- ÉCRAN DE CONNEXION -->
+  <div id="authScreen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand-badge">Espace Élève &amp; Parents</div>
+      <h1>PhilippineNote</h1>
+      <p class="subtitle">Connecte-toi avec une adresse Gmail et un mot de passe.</p>
 
-    <!-- Connexion / Inscription -->
-    <section id="auth-section" class="card" style="max-width: 440px; margin: 32px auto;">
-      <h2>Connexion (Gmail + mot de passe)</h2>
-      <p style="color: var(--muted); font-size: 0.9rem;">
-        Connecte-toi avec ton adresse Gmail et ton mot de passe (ou crée un compte).
-      </p>
-      <div style="display: flex; flex-direction: column; gap: 10px;">
-        <input id="auth-email" type="email" placeholder="exemple@gmail.com" required />
-        <input id="auth-password" type="password" placeholder="Mot de passe (6 caractères min.)" required />
-        <button onclick="login()">Se connecter</button>
-        <button class="secondary" onclick="signup()">Créer un compte</button>
-      </div>
-      <div id="auth-msg" class="msg"></div>
-    </section>
+      <div id="authError" class="error-msg hidden"></div>
 
-    <!-- Application principale -->
-    <main id="app-section" class="hidden">
-      <div class="grid-2">
-        <!-- Notes et moyennes -->
-        <section class="card">
-          <h2>Notes &amp; Moyenne Générale (MG)</h2>
-          <div class="mg-box">
-            <div>
-              <div style="font-size: 0.85rem; color: var(--muted);">Moyenne Générale</div>
-              <div id="moyennes-matieres" style="font-size: 0.85rem; margin-top: 4px;">Aucune note</div>
-            </div>
-            <div class="mg-value" id="mg-display">-- / 20</div>
-          </div>
-
-          <form class="row-form" onsubmit="addNote(event)">
-            <input id="note-matiere" type="text" placeholder="Matière (ex. Maths)" required />
-            <input id="note-val" type="number" step="0.25" min="0" max="20" placeholder="Note /20" required />
-            <input id="note-coef" type="number" step="0.5" min="0.5" value="1" placeholder="Coef" required />
-            <button type="submit">+ Note</button>
-          </form>
-
-          <div id="notes-list"></div>
-        </section>
-
-        <!-- Travail à faire -->
-        <section class="card">
-          <h2>Travail à faire (créneaux)</h2>
-          <form class="row-form" onsubmit="addDevoir(event)">
-            <input id="devoir-titre" type="text" placeholder="Travail (ex. Exercices p. 42)" required />
-            <input id="devoir-matiere" type="text" placeholder="Matière" required />
-            <select id="devoir-creneau">
-              <option value="Vendredi soir">Vendredi soir</option>
-              <option value="Samedi matin">Samedi matin</option>
-              <option value="Samedi journée">Samedi journée</option>
-              <option value="Dimanche après-midi">Dimanche après-midi</option>
-              <option value="Autre créneau">Autre créneau</option>
-            </select>
-            <button type="submit">+ Devoir</button>
-          </form>
-
-          <div id="devoirs-list"></div>
-        </section>
-      </div>
-
-      <!-- Mini-jeux débloquables -->
-      <section class="card">
-        <h2>Mini-jeux (débloqués après les devoirs)</h2>
-        <div id="games-locked" class="locked-box">
-          <strong>Jeux verrouillés 🔒</strong>
-          <p id="games-status" style="margin: 8px 0 0; color: var(--muted);"></p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Adresse Gmail</label>
+          <input type="email" id="loginEmail" placeholder="exemple@gmail.com" required />
         </div>
 
-        <div id="games-unlocked" class="unlocked-box hidden">
-          <strong>Tous les devoirs sont terminés — Jeux débloqués 🎉</strong>
-          <div id="game-arena">
-            <div>Mini-jeu : <strong>Clic Rapide</strong> (clique le plus vite possible en 10 secondes)</div>
-            <div style="margin-top: 8px;">Score : <span id="game-score">0</span> | Temps : <span id="game-time">10</span>s</div>
-            <button id="target-btn" onclick="startOrHitGame()">Démarrer / Cliquer !</button>
+        <div class="form-group">
+          <label for="loginPassword">Mot de passe</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </div>
+
+        <div class="form-group">
+          <label for="loginRole">Type de connexion</label>
+          <select id="loginRole">
+            <option value="eleve">Élève (Philippine — notes, devoirs, jeux)</option>
+            <option value="parent">Parent (consultation, ajout, validation devoirs)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary">Se connecter</button>
+      </form>
+
+      <div class="info-box">
+        <strong>Comptes de démonstration préconfigurés :</strong><br />
+        • Élève : <code>philippine.eleve@gmail.com</code> / <code>Eleve123!</code><br />
+        • Parent : <code>parent.philippine@gmail.com</code> / <code>Parent123!</code><br />
+        <em>Modifiables dans « Réglages » après connexion.</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION PRINCIPALE -->
+  <div id="appScreen" class="hidden">
+    <header>
+      <div class="header-left">
+        <div class="logo">PhilippineNote</div>
+        <span id="currentRoleBadge" class="role-pill"></span>
+        <span id="syncStatusBadge" class="sync-pill">Mode Local</span>
+      </div>
+      <div class="header-right">
+        <span id="currentUserEmail"></span>
+        <button id="syncNowBtn" class="btn-secondary btn-small no-print hidden">Synchro Cloud</button>
+        <button id="exportCsvBtn" class="btn-secondary btn-small no-print">Export CSV</button>
+        <button id="printPdfBtn" class="btn-secondary btn-small no-print">Imprimer / PDF</button>
+        <button id="logoutBtn" class="btn-secondary btn-small no-print">Déconnexion</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Indicateurs clés -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Moyenne Générale (MG)</div>
+          <div id="kpiMG" class="kpi-value">-- / 20</div>
+          <div id="kpiGoalDiff" class="kpi-sub"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Travail à faire restant</div>
+          <div id="kpiTasks" class="kpi-value">0</div>
+          <div id="kpiTasksSub" class="kpi-sub"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Zone Arcade (5 jeux)</div>
+          <div id="kpiGames" class="kpi-value">--</div>
+          <div id="kpiGamesRule" class="kpi-sub"></div>
+        </div>
+      </section>
+
+      <!-- Navigation -->
+      <nav class="tabs no-print">
+        <button class="tab-btn active" data-tab="notesTab">Notes &amp; Moyennes</button>
+        <button class="tab-btn" data-tab="tasksTab">Travail à faire</button>
+        <button class="tab-btn" data-tab="gamesTab">Arcade (5 jeux)</button>
+        <button class="tab-btn" data-tab="settingsTab">Réglages &amp; Accès Parents</button>
+      </nav>
+
+      <!-- ONGLET 1 : NOTES & MOYENNES -->
+      <section id="notesTab" class="tab-panel">
+        <div class="card">
+          <div class="card-header-flex">
+            <h2>Ajouter une note</h2>
+            <span id="mgMethodLabel" class="task-meta"></span>
+          </div>
+          <form id="addGradeForm" class="row-form">
+            <input type="text" id="gradeSubject" placeholder="Matière (ex. Maths)" required />
+            <input type="text" id="gradeTitle" placeholder="Évaluation (ex. Contrôle)" required />
+            <input type="number" id="gradeValue" placeholder="Note obtenue" min="0" step="0.25" required />
+            <input type="number" id="gradeMax" placeholder="Barème (ex. 20)" min="1" step="0.5" value="20" required />
+            <input type="number" id="gradeCoeff" placeholder="Coeff (ex. 1)" min="0.5" max="10" step="0.5" value="1" required />
+            <label class="checkbox-inline">
+              <input type="checkbox" id="gradeExempt" /> Hors moyenne (DM/bonus)
+            </label>
+            <button type="submit" class="btn-primary">Ajouter</button>
+          </form>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>Moyennes par matière (sur 20)</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Matière</th>
+                  <th>Moyenne</th>
+                  <th>Coeff total</th>
+                </tr>
+              </thead>
+              <tbody id="subjectAveragesBody"></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h2>Notes saisies</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Matière</th>
+                  <th>Évaluation</th>
+                  <th>Note (éq. /20)</th>
+                  <th>Coeff</th>
+                  <th class="no-print"></th>
+                </tr>
+              </thead>
+              <tbody id="gradesListBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONGLET 2 : TRAVAIL À FAIRE -->
+      <section id="tasksTab" class="tab-panel hidden">
+        <div class="card">
+          <h2>Ajouter du travail à faire</h2>
+          <form id="addTaskForm" class="row-form">
+            <input type="text" id="taskSubject" placeholder="Matière (ex. Histoire)" required />
+            <input type="text" id="taskTitle" placeholder="Travail à faire..." required />
+            <select id="taskSlot">
+              <option value="Vendredi soir">Vendredi soir</option>
+              <option value="Samedi matin">Samedi matin</option>
+              <option value="Samedi après-midi">Samedi après-midi</option>
+              <option value="Samedi soir">Samedi soir</option>
+              <option value="Dimanche matin">Dimanche matin</option>
+              <option value="Dimanche après-midi">Dimanche après-midi</option>
+              <option value="Semaine">En semaine</option>
+            </select>
+            <input type="date" id="taskDate" required />
+            <label class="checkbox-inline">
+              <input type="checkbox" id="taskNeedsParent" /> Validation parent requise
+            </label>
+            <button type="submit" class="btn-primary">Ajouter</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Planning des devoirs</h2>
+          <div id="tasksContainer"></div>
+        </div>
+      </section>
+
+      <!-- ONGLET 3 : ARCADE (5 JEUX) -->
+      <section id="gamesTab" class="tab-panel hidden">
+        <div id="gamesLockBanner" class="lock-banner hidden">
+          <strong>Jeux verrouillés !</strong> <span id="gamesLockReason"></span>
+        </div>
+
+        <div id="gamesUnlockBanner" class="unlock-banner hidden">
+          <strong>Bravo, les conditions sont remplies !</strong> Les 5 jeux d'arcade sont débloqués.
+        </div>
+
+        <div id="gamesContent" class="card">
+          <div class="game-selector">
+            <button class="game-tab active" data-game="snakeGame">1. Snake</button>
+            <button class="game-tab" data-game="g2048Game">2. 2048</button>
+            <button class="game-tab" data-game="memoryGame">3. Memory</button>
+            <button class="game-tab" data-game="mathGame">4. Calcul Mental</button>
+            <button class="game-tab" data-game="c4Game">5. Puissance 4</button>
+          </div>
+
+          <!-- JEU 1 : SNAKE -->
+          <div id="snakeGame" class="game-panel game-stage">
+            <div class="game-topbar">
+              <h3>Snake</h3>
+              <div class="game-hud">
+                <span>Score : <span id="snakeScore">0</span></span>
+                <span>Record : <span id="snakeBest">0</span></span>
+                <button id="snakeRestartBtn" class="btn-secondary btn-small">Redémarrer</button>
+              </div>
+            </div>
+            <p id="snakeStatus" class="task-meta" style="text-align:center; margin-bottom:8px;">
+              Flèches ou ZQSD / WASD pour diriger le serpent.
+            </p>
+            <canvas id="snakeCanvas" width="320" height="320"></canvas>
+            <div class="dpad">
+              <div></div>
+              <button class="btn-secondary" onclick="setSnakeDir(0,-1)">↑</button>
+              <div></div>
+              <button class="btn-secondary" onclick="setSnakeDir(-1,0)">←</button>
+              <button class="btn-secondary" onclick="setSnakeDir(0,1)">↓</button>
+              <button class="btn-secondary" onclick="setSnakeDir(1,0)">→</button>
+            </div>
+          </div>
+
+          <!-- JEU 2 : 2048 -->
+          <div id="g2048Game" class="game-panel game-stage hidden">
+            <div class="game-topbar">
+              <h3>2048</h3>
+              <div class="game-hud">
+                <span>Score : <span id="g2048Score">0</span></span>
+                <span>Record : <span id="g2048Best">0</span></span>
+                <button id="g2048RestartBtn" class="btn-secondary btn-small">Nouvelle grille</button>
+              </div>
+            </div>
+            <p id="g2048Status" class="task-meta" style="text-align:center; margin-bottom:8px;">
+              Combine les mêmes nombres avec les flèches du clavier ou les boutons ci-dessous.
+            </p>
+            <div id="g2048Grid" class="grid-2048"></div>
+            <div class="dpad">
+              <div></div>
+              <button class="btn-secondary" onclick="move2048('up')">↑</button>
+              <div></div>
+              <button class="btn-secondary" onclick="move2048('left')">←</button>
+              <button class="btn-secondary" onclick="move2048('down')">↓</button>
+              <button class="btn-secondary" onclick="move2048('right')">→</button>
+            </div>
+          </div>
+
+          <!-- JEU 3 : MEMORY -->
+          <div id="memoryGame" class="game-panel game-stage hidden">
+            <div class="game-topbar">
+              <h3>Memory (8 paires)</h3>
+              <div class="game-hud">
+                <span>Coups : <span id="memMoves">0</span></span>
+                <span>Temps : <span id="memTime">0</span>s</span>
+                <button id="memRestartBtn" class="btn-secondary btn-small">Mélanger</button>
+              </div>
+            </div>
+            <p id="memStatus" class="task-meta" style="text-align:center;">
+              Retrouve toutes les paires de cartes !
+            </p>
+            <div id="memoryGrid" class="memory-grid"></div>
+          </div>
+
+          <!-- JEU 4 : CALCUL MENTAL -->
+          <div id="mathGame" class="game-panel game-stage hidden">
+            <div class="game-topbar">
+              <h3>Calcul Mental Chrono (30 s)</h3>
+              <div class="game-hud">
+                <span>Temps : <span id="mathTime">30</span>s</span>
+                <span>Score : <span id="mathScore">0</span></span>
+                <span>Record : <span id="mathBest">0</span></span>
+              </div>
+            </div>
+            <div class="math-box">
+              <button id="mathStartBtn" class="btn-primary btn-auto btn-small">Démarrer / Rejouer</button>
+              <div id="mathQuestion" class="math-question">Prête ?</div>
+              <div class="math-input-row">
+                <input type="number" id="mathAnswerInput" placeholder="Réponse" disabled />
+                <button id="mathSubmitBtn" class="btn-secondary" disabled>Valider</button>
+              </div>
+              <p id="mathFeedback" class="task-meta" style="margin-top:10px;"></p>
+            </div>
+          </div>
+
+          <!-- JEU 5 : PUISSANCE 4 -->
+          <div id="c4Game" class="game-panel game-stage hidden">
+            <div class="game-topbar">
+              <h3>Puissance 4 (contre l'ordi)</h3>
+              <div class="game-hud">
+                <button id="c4RestartBtn" class="btn-secondary btn-small">Nouvelle partie</button>
+              </div>
+            </div>
+            <p id="c4Status" class="task-meta" style="text-align:center;">
+              À toi (Rouge) — clique sur une colonne pour jouer.
+            </p>
+            <div id="c4Board" class="c4-board"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONGLET 4 : RÉGLAGES & ACCÈS PARENTS -->
+      <section id="settingsTab" class="tab-panel hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Comptes Gmail &amp; Mots de passe</h2>
+            <p class="task-meta" style="margin-bottom: 12px;">
+              Configure ici les adresses Gmail et mots de passe pour ton accès élève et l’accès de tes parents.
+            </p>
+            <form id="credentialsForm">
+              <div class="form-group">
+                <label for="credStudentEmail">Gmail Élève</label>
+                <input type="email" id="credStudentEmail" required />
+              </div>
+              <div class="form-group">
+                <label for="credStudentPass">Mot de passe Élève</label>
+                <input type="text" id="credStudentPass" required />
+              </div>
+              <div class="form-group">
+                <label for="credParentEmail">Gmail Parent</label>
+                <input type="email" id="credParentEmail" required />
+              </div>
+              <div class="form-group">
+                <label for="credParentPass">Mot de passe Parent</label>
+                <input type="text" id="credParentPass" required />
+              </div>
+              <button type="submit" class="btn-primary">Enregistrer les accès</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>Règles Moyenne, Objectif &amp; Jeux</h2>
+            <form id="rulesForm">
+              <div class="form-group">
+                <label for="goalMgInput">Objectif de Moyenne Générale (/ 20)</label>
+                <input type="number" id="goalMgInput" min="0" max="20" step="0.25" required />
+              </div>
+
+              <div class="form-group">
+                <label for="mgCalculationMode">Calcul de la Moyenne Générale (MG)</label>
+                <select id="mgCalculationMode">
+                  <option value="weighted">Moyenne pondérée par le coefficient total des matières</option>
+                  <option value="equal">Moyenne simple des moyennes de matières (poids égal)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="gameLockMode">Condition de déblocage des jeux</label>
+                <select id="gameLockMode">
+                  <option value="all_tasks">Tous les devoirs doivent être terminés</option>
+                  <option value="due_only">Uniquement les devoirs dont la date/créneau est passé</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn-primary">Enregistrer les règles</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>Note partagée Élève &amp; Parents</h2>
+            <textarea id="parentNoteArea" class="note-box" placeholder="Ex. : J'ai fini mes devoirs de vendredi soir, je fais les maths samedi matin."></textarea>
+            <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px;">
+              <button id="saveParentNoteBtn" class="btn-secondary btn-small">Enregistrer la note</button>
+              <button id="resetDemoBtn" class="btn-danger">Réinitialiser les données démo</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Partage multi-appareils (Supabase Cloud)</h2>
+            <p class="task-meta" style="margin-bottom: 10px;">
+              Optionnel : connecte une base Supabase (table <code>philippinenote_states</code>, ligne <code>id = 'main'</code>) pour partager tes notes et devoirs entre ton appareil et celui de tes parents.
+            </p>
+            <form id="cloudForm">
+              <div class="form-group">
+                <label for="supabaseUrlInput">Supabase Project URL</label>
+                <input type="url" id="supabaseUrlInput" placeholder="https://xxxx.supabase.co" />
+              </div>
+              <div class="form-group">
+                <label for="supabaseAnonKeyInput">Supabase Anon Key</label>
+                <input type="password" id="supabaseAnonKeyInput" placeholder="eyJ..." />
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button type="submit" class="btn-primary">Sauvegarder &amp; Synchroniser</button>
+              </div>
+            </form>
           </div>
         </div>
       </section>
@@ -210,287 +1036,1196 @@
   </div>
 
   <script>
-    // Remplace TON_PROJECT_REF par l'identifiant de ton projet Supabase
-    const SUPABASE_URL = "https://TON_PROJECT_REF.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_Ab_NwiwcdwzqN0DzIgvOMw_IGpEDV3B";
+    const STORAGE_KEY = "philippinenote_data_v3";
 
-    const isDemo = SUPABASE_URL.includes("TON_PROJECT_REF");
-    const sb = isDemo ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const SLOT_APPROX_HOUR = {
+      "Vendredi soir": 20,
+      "Samedi matin": 11,
+      "Samedi après-midi": 16,
+      "Samedi soir": 20,
+      "Dimanche matin": 11,
+      "Dimanche après-midi": 16,
+      "Semaine": 19
+    };
 
-    let currentUser = null;
-    let notes = [];
-    let devoirs = [];
+    const defaultData = {
+      session: null,
+      credentials: {
+        eleve: { email: "philippine.eleve@gmail.com", password: "Eleve123!" },
+        parent: { email: "parent.philippine@gmail.com", password: "Parent123!" }
+      },
+      settings: {
+        goalMG: 15.0,
+        mgMode: "weighted",
+        gameLockMode: "all_tasks"
+      },
+      cloud: {
+        url: "",
+        anonKey: ""
+      },
+      grades: [
+        { id: 1, subject: "Mathématiques", title: "Contrôle fractions", value: 16, max: 20, coeff: 2, exempt: false },
+        { id: 2, subject: "Mathématiques", title: "Interro géométrie", value: 7, max: 10, coeff: 1, exempt: false },
+        { id: 3, subject: "Français", title: "Dictée & grammaire", value: 15.5, max: 20, coeff: 1, exempt: false },
+        { id: 4, subject: "Anglais", title: "DM vocabulaire (bonus)", value: 19, max: 20, coeff: 1, exempt: true }
+      ],
+      tasks: [
+        { id: 1, subject: "Mathématiques", title: "Exercices pages 42-43", slot: "Vendredi soir", date: "2026-12-11", needsParent: false, done: false },
+        { id: 2, subject: "Histoire", title: "Relire le chapitre et faire la fiche", slot: "Samedi matin", date: "2026-12-12", needsParent: true, done: false },
+        { id: 3, subject: "SVT", title: "Préparer l'exposé", slot: "Samedi après-midi", date: "2026-12-12", needsParent: false, done: true }
+      ],
+      parentNote: "Bonjour ! Les devoirs prévus vendredi soir et samedi sont notés ici.",
+      records: {
+        snake: 0,
+        g2048: 0,
+        math: 0
+      }
+    };
 
-    document.getElementById("mode-notice").innerHTML = isDemo
-      ? "<strong>URL à compléter :</strong> remplace <code>TON_PROJECT_REF</code> par l'identifiant de ton projet Supabase dans le code pour activer la base en ligne."
-      : "<strong>Connecté à Supabase :</strong> tes notes, devoirs et connexions sont synchronisés.";
+    let state = loadState();
+    let activeGameId = "snakeGame";
 
-    async function init() {
-      if (isDemo) {
-        currentUser = { id: "demo-user", email: "philippine.demo@gmail.com" };
-        notes = JSON.parse(localStorage.getItem("pn_notes") || "[]");
-        devoirs = JSON.parse(localStorage.getItem("pn_devoirs") || "[]");
-        showApp();
-        renderAll();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultData);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultData),
+          ...parsed,
+          settings: { ...structuredClone(defaultData.settings), ...(parsed.settings || {}) },
+          cloud: { ...structuredClone(defaultData.cloud), ...(parsed.cloud || {}) },
+          records: { ...structuredClone(defaultData.records), ...(parsed.records || {}) },
+          credentials: {
+            eleve: { ...structuredClone(defaultData.credentials.eleve), ...(parsed.credentials?.eleve || {}) },
+            parent: { ...structuredClone(defaultData.credentials.parent), ...(parsed.credentials?.parent || {}) }
+          }
+        };
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function saveState(pushCloud = true) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (pushCloud && hasCloudConfig()) {
+        pushToCloud();
+      }
+    }
+
+    // --- SYNCHRO SUPABASE OPTIONNELLE ---
+    function hasCloudConfig() {
+      return Boolean(state.cloud?.url && state.cloud?.anonKey);
+    }
+
+    function updateSyncBadge(text) {
+      const badge = document.getElementById("syncStatusBadge");
+      const syncBtn = document.getElementById("syncNowBtn");
+      if (hasCloudConfig()) {
+        badge.textContent = text || "Cloud Activé";
+        syncBtn.classList.remove("hidden");
+      } else {
+        badge.textContent = "Mode Local";
+        syncBtn.classList.add("hidden");
+      }
+    }
+
+    async function pushToCloud() {
+      if (!hasCloudConfig()) return;
+      const endpoint = `${state.cloud.url.replace(/\/+$/, "")}/rest/v1/philippinenote_states`;
+      const payloadToSync = structuredClone(state);
+      delete payloadToSync.session;
+      try {
+        updateSyncBadge("Synchro...");
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: state.cloud.anonKey,
+            Authorization: `Bearer ${state.cloud.anonKey}`,
+            Prefer: "resolution=merge-duplicates,return=minimal"
+          },
+          body: JSON.stringify([{ id: "main", payload: payloadToSync, updated_at: new Date().toISOString() }])
+        });
+        updateSyncBadge(res.ok ? "Cloud OK" : "Erreur Cloud");
+      } catch {
+        updateSyncBadge("Hors ligne");
+      }
+    }
+
+    async function pullFromCloud() {
+      if (!hasCloudConfig()) return;
+      const endpoint = `${state.cloud.url.replace(/\/+$/, "")}/rest/v1/philippinenote_states?id=eq.main&select=payload`;
+      try {
+        updateSyncBadge("Chargement...");
+        const res = await fetch(endpoint, {
+          headers: {
+            apikey: state.cloud.anonKey,
+            Authorization: `Bearer ${state.cloud.anonKey}`
+          }
+        });
+        if (!res.ok) {
+          updateSyncBadge("Erreur Cloud");
+          return;
+        }
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+          const keepSession = state.session;
+          state = {
+            ...structuredClone(defaultData),
+            ...rows[0].payload,
+            session: keepSession
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderApp();
+          updateSyncBadge("Cloud OK");
+        } else {
+          await pushToCloud();
+        }
+      } catch {
+        updateSyncBadge("Hors ligne");
+      }
+    }
+
+    document.getElementById("syncNowBtn").addEventListener("click", pullFromCloud);
+
+    // --- AUTHENTIFICATION ---
+    const authScreen = document.getElementById("authScreen");
+    const appScreen = document.getElementById("appScreen");
+    const loginForm = document.getElementById("loginForm");
+    const authError = document.getElementById("authError");
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+      const role = document.getElementById("loginRole").value;
+
+      const expected = state.credentials[role];
+      if (expected && email === expected.email.toLowerCase() && password === expected.password) {
+        authError.classList.add("hidden");
+        state.session = { email: expected.email, role };
+        saveState(false);
+        renderApp();
+        if (hasCloudConfig()) await pullFromCloud();
+      } else {
+        authError.textContent = "Adresse Gmail, mot de passe ou profil incorrect.";
+        authError.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      stopSnakeLoop();
+      stopMathTimer();
+      stopMemTimer();
+      state.session = null;
+      saveState(false);
+      renderApp();
+    });
+
+    // --- ONGLETS PRINCIPAUX ---
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.remove("hidden");
+        if (btn.dataset.tab !== "gamesTab") {
+          stopSnakeLoop();
+        } else if (areGamesUnlocked() && activeGameId === "snakeGame") {
+          startSnakeLoop();
+        }
+      });
+    });
+
+    // --- CALCULS MOYENNES & MG ---
+    function gradeOn20(g) {
+      const maxVal = g.max && g.max > 0 ? g.max : 20;
+      return (g.value / maxVal) * 20;
+    }
+
+    function computeAverages() {
+      const bySubject = {};
+      for (const g of state.grades) {
+        if (g.exempt) continue;
+        const val20 = gradeOn20(g);
+        if (!bySubject[g.subject]) {
+          bySubject[g.subject] = { weightedSum: 0, totalCoeff: 0 };
+        }
+        bySubject[g.subject].weightedSum += val20 * g.coeff;
+        bySubject[g.subject].totalCoeff += g.coeff;
+      }
+
+      const subjects = Object.entries(bySubject).map(([subject, data]) => ({
+        subject,
+        average: data.totalCoeff > 0 ? data.weightedSum / data.totalCoeff : 0,
+        totalCoeff: data.totalCoeff
+      }));
+
+      let generalAverage = null;
+      if (subjects.length > 0) {
+        if (state.settings.mgMode === "equal") {
+          generalAverage = subjects.reduce((acc, s) => acc + s.average, 0) / subjects.length;
+        } else {
+          let mgWeighted = 0;
+          let mgCoeff = 0;
+          for (const s of subjects) {
+            mgWeighted += s.average * s.totalCoeff;
+            mgCoeff += s.totalCoeff;
+          }
+          generalAverage = mgCoeff > 0 ? mgWeighted / mgCoeff : null;
+        }
+      }
+
+      return { subjects, generalAverage };
+    }
+
+    document.getElementById("addGradeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const subject = document.getElementById("gradeSubject").value.trim();
+      const title = document.getElementById("gradeTitle").value.trim();
+      const value = parseFloat(document.getElementById("gradeValue").value);
+      const max = parseFloat(document.getElementById("gradeMax").value);
+      const coeff = parseFloat(document.getElementById("gradeCoeff").value);
+      const exempt = document.getElementById("gradeExempt").checked;
+
+      if (!subject || !title || Number.isNaN(value) || Number.isNaN(max) || max <= 0 || Number.isNaN(coeff)) return;
+
+      state.grades.unshift({
+        id: Date.now(),
+        subject,
+        title,
+        value: Math.max(0, value),
+        max,
+        coeff: Math.max(0.5, coeff),
+        exempt
+      });
+      saveState();
+      e.target.reset();
+      document.getElementById("gradeMax").value = "20";
+      document.getElementById("gradeCoeff").value = "1";
+      renderGrades();
+      renderKPIs();
+    });
+
+    function deleteGrade(id) {
+      state.grades = state.grades.filter((g) => g.id !== id);
+      saveState();
+      renderGrades();
+      renderKPIs();
+    }
+
+    function renderGrades() {
+      const { subjects } = computeAverages();
+      const subjBody = document.getElementById("subjectAveragesBody");
+      const listBody = document.getElementById("gradesListBody");
+      document.getElementById("mgMethodLabel").textContent =
+        state.settings.mgMode === "equal"
+          ? "MG : moyenne simple des matières"
+          : "MG : pondérée par les coefficients";
+
+      subjBody.innerHTML = subjects.length
+        ? subjects
+            .map(
+              (s) => `
+          <tr>
+            <td><strong>${escapeHtml(s.subject)}</strong></td>
+            <td><strong>${s.average.toFixed(2)} / 20</strong></td>
+            <td>${s.totalCoeff}</td>
+          </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="3" class="task-meta">Aucune note prise en compte.</td></tr>`;
+
+      listBody.innerHTML = state.grades.length
+        ? state.grades
+            .map((g) => {
+              const eq20 = gradeOn20(g);
+              return `
+          <tr>
+            <td>${escapeHtml(g.subject)}</td>
+            <td>
+              ${escapeHtml(g.title)}
+              ${g.exempt ? `<span class="badge-exempt">Hors MG</span>` : ""}
+            </td>
+            <td>
+              <strong>${g.value} / ${g.max}</strong>
+              ${g.max !== 20 ? `<span class="task-meta">(${eq20.toFixed(2)}/20)</span>` : ""}
+            </td>
+            <td>x${g.coeff}</td>
+            <td class="no-print"><button class="btn-danger" onclick="deleteGrade(${g.id})">Suppr.</button></td>
+          </tr>`;
+            })
+            .join("")
+        : `<tr><td colspan="5" class="task-meta">Aucune évaluation ajoutée.</td></tr>`;
+    }
+
+    // --- TRAVAIL À FAIRE ---
+    document.getElementById("addTaskForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const subject = document.getElementById("taskSubject").value.trim();
+      const title = document.getElementById("taskTitle").value.trim();
+      const slot = document.getElementById("taskSlot").value;
+      const date = document.getElementById("taskDate").value;
+      const needsParent = document.getElementById("taskNeedsParent").checked;
+
+      if (!subject || !title || !date) return;
+
+      state.tasks.push({
+        id: Date.now(),
+        subject,
+        title,
+        slot,
+        date,
+        needsParent,
+        done: false
+      });
+      saveState();
+      e.target.reset();
+      renderTasks();
+      renderKPIs();
+      renderGamesAccess();
+    });
+
+    function isTaskDue(task) {
+      const hour = SLOT_APPROX_HOUR[task.slot] ?? 20;
+      const [y, m, d] = task.date.split("-").map(Number);
+      if (!y || !m || !d) return true;
+      const dueDate = new Date(y, m - 1, d, hour, 0, 0);
+      return Date.now() >= dueDate.getTime();
+    }
+
+    function toggleTask(id) {
+      const task = state.tasks.find((t) => t.id === id);
+      if (!task) return;
+      const isParent = state.session?.role === "parent";
+      if (task.needsParent && !isParent) {
+        alert("Ce devoir nécessite la validation d'un compte Parent.");
+        return;
+      }
+      task.done = !task.done;
+      saveState();
+      renderTasks();
+      renderKPIs();
+      renderGamesAccess();
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter((t) => t.id !== id);
+      saveState();
+      renderTasks();
+      renderKPIs();
+      renderGamesAccess();
+    }
+
+    function renderTasks() {
+      const container = document.getElementById("tasksContainer");
+      if (!state.tasks.length) {
+        container.innerHTML = `<p class="task-meta">Aucun travail à faire enregistré.</p>`;
         return;
       }
 
-      const { data: { session } } = await sb.auth.getSession();
-      handleSession(session);
+      const isParent = state.session?.role === "parent";
 
-      sb.auth.onAuthStateChange((_event, session) => {
-        handleSession(session);
+      container.innerHTML = state.tasks
+        .map((t) => {
+          const due = isTaskDue(t);
+          const blockedForStudent = t.needsParent && !isParent;
+          return `
+        <div class="task-item ${t.done ? "done" : ""}">
+          <div>
+            <div class="task-title">
+              [${escapeHtml(t.subject)}] ${escapeHtml(t.title)}
+              ${t.needsParent ? `<span class="badge-parent">Validation parent</span>` : ""}
+              ${!t.done && due ? `<span class="badge-todo">Échu</span>` : ""}
+            </div>
+            <div class="task-meta">Moment prévu : <strong>${escapeHtml(t.slot)}</strong> — Date : ${escapeHtml(t.date)}</div>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="${t.done ? "badge-ok" : "badge-todo"}">${t.done ? "Fait" : "À faire"}</span>
+            <button
+              class="btn-secondary btn-small"
+              onclick="toggleTask(${t.id})"
+              ${blockedForStudent ? 'title="Validation réservée au profil Parent"' : ""}
+            >
+              ${blockedForStudent ? "Validation parent" : (t.done ? "Annuler" : "Terminé")}
+            </button>
+            <button class="btn-danger" onclick="deleteTask(${t.id})">Suppr.</button>
+          </div>
+        </div>`;
+        })
+        .join("");
+    }
+
+    // --- DÉBLOCAGE DES JEUX ---
+    function getBlockingTasks() {
+      if (state.settings.gameLockMode === "due_only") {
+        return state.tasks.filter((t) => !t.done && isTaskDue(t));
+      }
+      return state.tasks.filter((t) => !t.done);
+    }
+
+    function areGamesUnlocked() {
+      return getBlockingTasks().length === 0;
+    }
+
+    function renderGamesAccess() {
+      const blocking = getBlockingTasks();
+      const unlocked = blocking.length === 0;
+      document.getElementById("gamesLockBanner").classList.toggle("hidden", unlocked);
+      document.getElementById("gamesUnlockBanner").classList.toggle("hidden", !unlocked);
+      document.getElementById("gamesContent").classList.toggle("hidden", !unlocked);
+
+      if (!unlocked) {
+        stopSnakeLoop();
+        const modeText =
+          state.settings.gameLockMode === "due_only"
+            ? `${blocking.length} devoir(s) échu(s) non terminé(s)`
+            : `${blocking.length} devoir(s) restant(s) dans la liste`;
+        document.getElementById("gamesLockReason").textContent =
+          `Il reste ${modeText} avant de pouvoir jouer.`;
+      } else if (!document.getElementById("gamesTab").classList.contains("hidden") && activeGameId === "snakeGame") {
+        startSnakeLoop();
+      }
+    }
+
+    // --- SÉLECTEUR DES 5 JEUX ---
+    document.querySelectorAll(".game-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!areGamesUnlocked()) return;
+        activeGameId = btn.dataset.game;
+        document.querySelectorAll(".game-tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".game-panel").forEach((p) => p.classList.add("hidden"));
+        btn.classList.add("active");
+        document.getElementById(activeGameId).classList.remove("hidden");
+
+        if (activeGameId === "snakeGame") {
+          startSnakeLoop();
+        } else {
+          stopSnakeLoop();
+        }
+      });
+    });
+
+    // Clavier global pour Snake et 2048
+    document.addEventListener("keydown", (e) => {
+      if (!areGamesUnlocked() || document.getElementById("gamesTab").classList.contains("hidden")) return;
+      const key = e.key.toLowerCase();
+      if (activeGameId === "snakeGame") {
+        if (e.key === "ArrowUp" || key === "w" || key === "z") { e.preventDefault(); setSnakeDir(0, -1); }
+        if (e.key === "ArrowDown" || key === "s") { e.preventDefault(); setSnakeDir(0, 1); }
+        if (e.key === "ArrowLeft" || key === "a" || key === "q") { e.preventDefault(); setSnakeDir(-1, 0); }
+        if (e.key === "ArrowRight" || key === "d") { e.preventDefault(); setSnakeDir(1, 0); }
+      } else if (activeGameId === "g2048Game") {
+        if (e.key === "ArrowUp" || key === "w" || key === "z") { e.preventDefault(); move2048("up"); }
+        if (e.key === "ArrowDown" || key === "s") { e.preventDefault(); move2048("down"); }
+        if (e.key === "ArrowLeft" || key === "a" || key === "q") { e.preventDefault(); move2048("left"); }
+        if (e.key === "ArrowRight" || key === "d") { e.preventDefault(); move2048("right"); }
+      }
+    });
+
+    // =========================================================
+    // JEU 1 : SNAKE
+    // =========================================================
+    const snakeCanvas = document.getElementById("snakeCanvas");
+    const snakeCtx = snakeCanvas.getContext("2d");
+    const GRID_SIZE = 16;
+    const CELL_PX = snakeCanvas.width / GRID_SIZE;
+    let snake = [];
+    let snakeDir = { x: 1, y: 0 };
+    let nextSnakeDir = { x: 1, y: 0 };
+    let apple = { x: 10, y: 8 };
+    let snakeScore = 0;
+    let snakeOver = false;
+    let snakeInterval = null;
+
+    function randomApple() {
+      let pos;
+      do {
+        pos = {
+          x: Math.floor(Math.random() * GRID_SIZE),
+          y: Math.floor(Math.random() * GRID_SIZE)
+        };
+      } while (snake.some((s) => s.x === pos.x && s.y === pos.y));
+      return pos;
+    }
+
+    function initSnake() {
+      snake = [{ x: 8, y: 8 }, { x: 7, y: 8 }, { x: 6, y: 8 }];
+      snakeDir = { x: 1, y: 0 };
+      nextSnakeDir = { x: 1, y: 0 };
+      apple = randomApple();
+      snakeScore = 0;
+      snakeOver = false;
+      document.getElementById("snakeScore").textContent = "0";
+      document.getElementById("snakeBest").textContent = state.records.snake || 0;
+      document.getElementById("snakeStatus").textContent = "Flèches ou ZQSD / WASD pour diriger le serpent.";
+      drawSnake();
+    }
+
+    function setSnakeDir(dx, dy) {
+      if (dx === -snakeDir.x && dy === -snakeDir.y) return;
+      nextSnakeDir = { x: dx, y: dy };
+    }
+
+    function stepSnake() {
+      if (!areGamesUnlocked() || snakeOver) return;
+      snakeDir = { ...nextSnakeDir };
+      const head = { x: snake[0].x + snakeDir.x, y: snake[0].y + snakeDir.y };
+
+      if (head.x < 0 || head.x >= GRID_SIZE || head.y < 0 || head.y >= GRID_SIZE) {
+        snakeOver = true;
+        document.getElementById("snakeStatus").textContent = "Touché le mur ! Clique sur Redémarrer.";
+        stopSnakeLoop();
+        return;
+      }
+      if (snake.some((seg) => seg.x === head.x && seg.y === head.y)) {
+        snakeOver = true;
+        document.getElementById("snakeStatus").textContent = "Collision avec ta queue ! Clique sur Redémarrer.";
+        stopSnakeLoop();
+        return;
+      }
+
+      snake.unshift(head);
+      if (head.x === apple.x && head.y === apple.y) {
+        snakeScore += 1;
+        document.getElementById("snakeScore").textContent = snakeScore;
+        if (snakeScore > (state.records.snake || 0)) {
+          state.records.snake = snakeScore;
+          document.getElementById("snakeBest").textContent = snakeScore;
+          saveState();
+        }
+        apple = randomApple();
+      } else {
+        snake.pop();
+      }
+      drawSnake();
+    }
+
+    function drawSnake() {
+      snakeCtx.fillStyle = "#0f172a";
+      snakeCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+
+      snakeCtx.fillStyle = "#ef4444";
+      snakeCtx.beginPath();
+      snakeCtx.arc(
+        apple.x * CELL_PX + CELL_PX / 2,
+        apple.y * CELL_PX + CELL_PX / 2,
+        CELL_PX * 0.42,
+        0,
+        Math.PI * 2
+      );
+      snakeCtx.fill();
+
+      snake.forEach((seg, i) => {
+        snakeCtx.fillStyle = i === 0 ? "#4ade80" : "#22c55e";
+        snakeCtx.fillRect(seg.x * CELL_PX + 1, seg.y * CELL_PX + 1, CELL_PX - 2, CELL_PX - 2);
       });
     }
 
-    function handleSession(session) {
-      currentUser = session ? session.user : null;
-      if (currentUser) {
-        showApp();
-        loadData();
+    function startSnakeLoop() {
+      stopSnakeLoop();
+      if (!areGamesUnlocked() || snakeOver) return;
+      snakeInterval = setInterval(stepSnake, 135);
+    }
+
+    function stopSnakeLoop() {
+      if (snakeInterval) {
+        clearInterval(snakeInterval);
+        snakeInterval = null;
+      }
+    }
+
+    document.getElementById("snakeRestartBtn").addEventListener("click", () => {
+      initSnake();
+      startSnakeLoop();
+    });
+
+    // =========================================================
+    // JEU 2 : 2048
+    // =========================================================
+    let board2048 = [];
+    let score2048 = 0;
+
+    function init2048() {
+      board2048 = Array.from({ length: 4 }, () => Array(4).fill(0));
+      score2048 = 0;
+      addRandom2048Tile();
+      addRandom2048Tile();
+      document.getElementById("g2048Status").textContent = "Combine les mêmes nombres pour atteindre 2048 !";
+      render2048();
+    }
+
+    function addRandom2048Tile() {
+      const empty = [];
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          if (board2048[r][c] === 0) empty.push([r, c]);
+        }
+      }
+      if (!empty.length) return false;
+      const [r, c] = empty[Math.floor(Math.random() * empty.length)];
+      board2048[r][c] = Math.random() < 0.9 ? 2 : 4;
+      return true;
+    }
+
+    function slideAndMergeRow(row) {
+      const nonZero = row.filter((v) => v !== 0);
+      const merged = [];
+      let gained = 0;
+      for (let i = 0; i < nonZero.length; i++) {
+        if (i + 1 < nonZero.length && nonZero[i] === nonZero[i + 1]) {
+          const val = nonZero[i] * 2;
+          merged.push(val);
+          gained += val;
+          i++;
+        } else {
+          merged.push(nonZero[i]);
+        }
+      }
+      while (merged.length < 4) merged.push(0);
+      return { row: merged, gained };
+    }
+
+    function move2048(dir) {
+      if (!areGamesUnlocked()) return;
+      let moved = false;
+      let totalGained = 0;
+
+      const getCol = (c) => [board2048[0][c], board2048[1][c], board2048[2][c], board2048[3][c]];
+      const setCol = (c, col) => {
+        for (let r = 0; r < 4; r++) board2048[r][c] = col[r];
+      };
+
+      if (dir === "left" || dir === "right") {
+        for (let r = 0; r < 4; r++) {
+          const orig = [...board2048[r]];
+          const working = dir === "right" ? [...orig].reverse() : orig;
+          const res = slideAndMergeRow(working);
+          const finalRow = dir === "right" ? res.row.reverse() : res.row;
+          if (finalRow.some((v, idx) => v !== orig[idx])) moved = true;
+          totalGained += res.gained;
+          board2048[r] = finalRow;
+        }
       } else {
-        showAuth();
+        for (let c = 0; c < 4; c++) {
+          const orig = getCol(c);
+          const working = dir === "down" ? [...orig].reverse() : orig;
+          const res = slideAndMergeRow(working);
+          const finalCol = dir === "down" ? res.row.reverse() : res.row;
+          if (finalCol.some((v, idx) => v !== orig[idx])) moved = true;
+          totalGained += res.gained;
+          setCol(c, finalCol);
+        }
+      }
+
+      if (moved) {
+        score2048 += totalGained;
+        if (score2048 > (state.records.g2048 || 0)) {
+          state.records.g2048 = score2048;
+          saveState();
+        }
+        addRandom2048Tile();
+        render2048();
+        if (!canMove2048()) {
+          document.getElementById("g2048Status").textContent = "Plus de mouvement possible — clique sur Nouvelle grille !";
+        }
       }
     }
 
-    function showAuth() {
-      document.getElementById("user-bar").classList.add("hidden");
-      document.getElementById("app-section").classList.add("hidden");
-      document.getElementById("auth-section").classList.remove("hidden");
-    }
-
-    function showApp() {
-      document.getElementById("auth-section").classList.add("hidden");
-      document.getElementById("app-section").classList.remove("hidden");
-      document.getElementById("user-bar").classList.remove("hidden");
-      document.getElementById("user-email").textContent = currentUser.email;
-    }
-
-    async function login() {
-      const email = document.getElementById("auth-email").value.trim();
-      const password = document.getElementById("auth-password").value;
-      const msg = document.getElementById("auth-msg");
-      if (isDemo) return showApp();
-
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      msg.textContent = error ? "Erreur : " + error.message : "Connexion réussie.";
-    }
-
-    async function signup() {
-      const email = document.getElementById("auth-email").value.trim();
-      const password = document.getElementById("auth-password").value;
-      const msg = document.getElementById("auth-msg");
-      if (isDemo) return showApp();
-
-      const { error } = await sb.auth.signUp({ email, password });
-      msg.textContent = error
-        ? "Erreur : " + error.message
-        : "Compte créé. Vérifie ta boîte Gmail si la confirmation est activée.";
-    }
-
-    async function logout() {
-      if (!isDemo) await sb.auth.signOut();
-      showAuth();
-    }
-
-    async function loadData() {
-      if (isDemo) return renderAll();
-
-      const [resNotes, resDevoirs] = await Promise.all([
-        sb.from("notes").select("*").order("created_at", { ascending: false }),
-        sb.from("devoirs").select("*").order("created_at", { ascending: false })
-      ]);
-
-      notes = resNotes.data || [];
-      devoirs = resDevoirs.data || [];
-      renderAll();
-    }
-
-    async function addNote(e) {
-      e.preventDefault();
-      const matiere = document.getElementById("note-matiere").value.trim();
-      const note = parseFloat(document.getElementById("note-val").value);
-      const coef = parseFloat(document.getElementById("note-coef").value);
-
-      if (isDemo) {
-        notes.unshift({ id: crypto.randomUUID(), matiere, note, coef });
-        localStorage.setItem("pn_notes", JSON.stringify(notes));
-        e.target.reset();
-        return renderAll();
+    function canMove2048() {
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          if (board2048[r][c] === 0) return true;
+          if (c < 3 && board2048[r][c] === board2048[r][c + 1]) return true;
+          if (r < 3 && board2048[r][c] === board2048[r + 1][c]) return true;
+        }
       }
+      return false;
+    }
 
-      const { data, error } = await sb
-        .from("notes")
-        .insert({ user_id: currentUser.id, matiere, note, coef })
-        .select()
-        .single();
-
-      if (!error && data) {
-        notes.unshift(data);
-        e.target.reset();
-        renderAll();
+    function render2048() {
+      document.getElementById("g2048Score").textContent = score2048;
+      document.getElementById("g2048Best").textContent = state.records.g2048 || 0;
+      const grid = document.getElementById("g2048Grid");
+      grid.innerHTML = "";
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const v = board2048[r][c];
+          const div = document.createElement("div");
+          div.className = `tile-2048 ${v ? "tile-" + v : ""}`;
+          div.textContent = v || "";
+          grid.appendChild(div);
+        }
       }
     }
 
-    async function deleteNote(id) {
-      if (isDemo) {
-        notes = notes.filter(n => n.id !== id);
-        localStorage.setItem("pn_notes", JSON.stringify(notes));
-        return renderAll();
-      }
-      await sb.from("notes").delete().eq("id", id);
-      notes = notes.filter(n => n.id !== id);
-      renderAll();
-    }
+    document.getElementById("g2048RestartBtn").addEventListener("click", init2048);
 
-    async function addDevoir(e) {
-      e.preventDefault();
-      const titre = document.getElementById("devoir-titre").value.trim();
-      const matiere = document.getElementById("devoir-matiere").value.trim();
-      const creneau = document.getElementById("devoir-creneau").value;
+    // =========================================================
+    // JEU 3 : MEMORY
+    // =========================================================
+    const MEM_SYMBOLS = ["🚀", "🎨", "🎧", "🌟", "🦊", "🍕", "🏆", "💎"];
+    let memCards = [];
+    let memFlipped = [];
+    let memLock = false;
+    let memMoves = 0;
+    let memSeconds = 0;
+    let memTimerId = null;
 
-      if (isDemo) {
-        devoirs.unshift({ id: crypto.randomUUID(), titre, matiere, creneau, fait: false });
-        localStorage.setItem("pn_devoirs", JSON.stringify(devoirs));
-        e.target.reset();
-        return renderAll();
-      }
-
-      const { data, error } = await sb
-        .from("devoirs")
-        .insert({ user_id: currentUser.id, titre, matiere, creneau, fait: false })
-        .select()
-        .single();
-
-      if (!error && data) {
-        devoirs.unshift(data);
-        e.target.reset();
-        renderAll();
+    function stopMemTimer() {
+      if (memTimerId) {
+        clearInterval(memTimerId);
+        memTimerId = null;
       }
     }
 
-    async function toggleDevoir(id, fait) {
-      if (isDemo) {
-        devoirs = devoirs.map(d => d.id === id ? { ...d, fait } : d);
-        localStorage.setItem("pn_devoirs", JSON.stringify(devoirs));
-        return renderAll();
+    function initMemory() {
+      stopMemTimer();
+      memMoves = 0;
+      memSeconds = 0;
+      memFlipped = [];
+      memLock = false;
+      document.getElementById("memMoves").textContent = "0";
+      document.getElementById("memTime").textContent = "0";
+      document.getElementById("memStatus").textContent = "Retrouve toutes les paires de cartes !";
+
+      const deck = [...MEM_SYMBOLS, ...MEM_SYMBOLS]
+        .sort(() => Math.random() - 0.5)
+        .map((sym, idx) => ({ id: idx, sym, flipped: false, matched: false }));
+      memCards = deck;
+
+      memTimerId = setInterval(() => {
+        memSeconds += 1;
+        document.getElementById("memTime").textContent = memSeconds;
+      }, 1000);
+
+      renderMemory();
+    }
+
+    function renderMemory() {
+      const grid = document.getElementById("memoryGrid");
+      grid.innerHTML = "";
+      memCards.forEach((card) => {
+        const btn = document.createElement("button");
+        btn.className = `mem-card ${card.flipped ? "flipped" : ""} ${card.matched ? "matched" : ""}`;
+        btn.textContent = card.flipped || card.matched ? card.sym : "?";
+        btn.addEventListener("click", () => handleMemFlip(card.id));
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleMemFlip(id) {
+      if (!areGamesUnlocked() || memLock) return;
+      const card = memCards.find((c) => c.id === id);
+      if (!card || card.flipped || card.matched) return;
+
+      card.flipped = true;
+      memFlipped.push(card);
+      renderMemory();
+
+      if (memFlipped.length === 2) {
+        memMoves += 1;
+        document.getElementById("memMoves").textContent = memMoves;
+        const [a, b] = memFlipped;
+        if (a.sym === b.sym) {
+          a.matched = true;
+          b.matched = true;
+          memFlipped = [];
+          if (memCards.every((c) => c.matched)) {
+            stopMemTimer();
+            document.getElementById("memStatus").textContent =
+              `Bravo ! Terminé en ${memMoves} coups et ${memSeconds}s !`;
+          }
+        } else {
+          memLock = true;
+          setTimeout(() => {
+            a.flipped = false;
+            b.flipped = false;
+            memFlipped = [];
+            memLock = false;
+            renderMemory();
+          }, 650);
+        }
       }
-      await sb.from("devoirs").update({ fait }).eq("id", id);
-      devoirs = devoirs.map(d => d.id === id ? { ...d, fait } : d);
-      renderAll();
     }
 
-    async function deleteDevoir(id) {
-      if (isDemo) {
-        devoirs = devoirs.filter(d => d.id !== id);
-        localStorage.setItem("pn_devoirs", JSON.stringify(devoirs));
-        return renderAll();
+    document.getElementById("memRestartBtn").addEventListener("click", initMemory);
+
+    // =========================================================
+    // JEU 4 : CALCUL MENTAL CHRONO
+    // =========================================================
+    let mathTimerId = null;
+    let mathTimeLeft = 30;
+    let mathScore = 0;
+    let mathCurrentAns = null;
+    let mathRunning = false;
+
+    function stopMathTimer() {
+      if (mathTimerId) {
+        clearInterval(mathTimerId);
+        mathTimerId = null;
       }
-      await sb.from("devoirs").delete().eq("id", id);
-      devoirs = devoirs.filter(d => d.id !== id);
-      renderAll();
     }
 
-    function renderAll() {
-      renderNotesAndAverages();
-      renderDevoirs();
-      renderGamesLock();
+    function nextMathQuestion() {
+      const ops = ["+", "-", "×"];
+      const op = ops[Math.floor(Math.random() * ops.length)];
+      let a, b;
+      if (op === "+") {
+        a = Math.floor(Math.random() * 45) + 5;
+        b = Math.floor(Math.random() * 45) + 5;
+        mathCurrentAns = a + b;
+      } else if (op === "-") {
+        a = Math.floor(Math.random() * 50) + 15;
+        b = Math.floor(Math.random() * (a - 1)) + 1;
+        mathCurrentAns = a - b;
+      } else {
+        a = Math.floor(Math.random() * 11) + 2;
+        b = Math.floor(Math.random() * 11) + 2;
+        mathCurrentAns = a * b;
+      }
+      document.getElementById("mathQuestion").textContent = `${a} ${op} ${b} = ?`;
+      const input = document.getElementById("mathAnswerInput");
+      input.value = "";
+      input.focus();
     }
 
-    function renderNotesAndAverages() {
-      const list = document.getElementById("notes-list");
-      list.innerHTML = notes.map(n => `
-        <div class="item">
-          <div>
-            <strong>${escapeHtml(n.matiere)}</strong> — <span>${Number(n.note).toFixed(2)}/20</span>
-            <span class="badge">coef ${n.coef}</span>
-          </div>
-          <button class="danger" onclick="deleteNote('${n.id}')">Suppr.</button>
-        </div>
-      `).join("") || "<p style='color:var(--muted)'>Aucune note enregistrée.</p>";
+    function startMathGame() {
+      if (!areGamesUnlocked()) return;
+      stopMathTimer();
+      mathTimeLeft = 30;
+      mathScore = 0;
+      mathRunning = true;
+      document.getElementById("mathTime").textContent = "30";
+      document.getElementById("mathScore").textContent = "0";
+      document.getElementById("mathBest").textContent = state.records.math || 0;
+      document.getElementById("mathFeedback").textContent = "";
+      document.getElementById("mathAnswerInput").disabled = false;
+      document.getElementById("mathSubmitBtn").disabled = false;
+      nextMathQuestion();
 
-      if (!notes.length) {
-        document.getElementById("mg-display").textContent = "-- / 20";
-        document.getElementById("moyennes-matieres").textContent = "Aucune note";
+      mathTimerId = setInterval(() => {
+        mathTimeLeft -= 1;
+        document.getElementById("mathTime").textContent = mathTimeLeft;
+        if (mathTimeLeft <= 0) {
+          stopMathTimer();
+          mathRunning = false;
+          document.getElementById("mathAnswerInput").disabled = true;
+          document.getElementById("mathSubmitBtn").disabled = true;
+          document.getElementById("mathQuestion").textContent = "Temps écoulé !";
+          document.getElementById("mathFeedback").textContent = `Score final : ${mathScore} bonne(s) réponse(s).`;
+        }
+      }, 1000);
+    }
+
+    function submitMathAnswer() {
+      if (!mathRunning) return;
+      const val = parseInt(document.getElementById("mathAnswerInput").value, 10);
+      if (Number.isNaN(val)) return;
+      if (val === mathCurrentAns) {
+        mathScore += 1;
+        document.getElementById("mathScore").textContent = mathScore;
+        document.getElementById("mathFeedback").textContent = "Juste !";
+        if (mathScore > (state.records.math || 0)) {
+          state.records.math = mathScore;
+          document.getElementById("mathBest").textContent = mathScore;
+          saveState();
+        }
+      } else {
+        document.getElementById("mathFeedback").textContent = `Raté, c'était ${mathCurrentAns}.`;
+      }
+      nextMathQuestion();
+    }
+
+    document.getElementById("mathStartBtn").addEventListener("click", startMathGame);
+    document.getElementById("mathSubmitBtn").addEventListener("click", submitMathAnswer);
+    document.getElementById("mathAnswerInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") submitMathAnswer();
+    });
+    document.getElementById("mathBest").textContent = state.records.math || 0;
+
+    // =========================================================
+    // JEU 5 : PUISSANCE 4
+    // =========================================================
+    const C4_ROWS = 6;
+    const C4_COLS = 7;
+    let c4Grid = [];
+    let c4Over = false;
+
+    function initC4() {
+      c4Grid = Array.from({ length: C4_ROWS }, () => Array(C4_COLS).fill(0));
+      c4Over = false;
+      document.getElementById("c4Status").textContent = "À toi (Rouge) — clique sur une colonne pour jouer.";
+      renderC4();
+    }
+
+    function dropPieceC4(col, player) {
+      for (let r = C4_ROWS - 1; r >= 0; r--) {
+        if (c4Grid[r][col] === 0) {
+          c4Grid[r][col] = player;
+          return r;
+        }
+      }
+      return -1;
+    }
+
+    function checkWinC4(player) {
+      const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+      for (let r = 0; r < C4_ROWS; r++) {
+        for (let c = 0; c < C4_COLS; c++) {
+          if (c4Grid[r][c] !== player) continue;
+          for (const [dr, dc] of dirs) {
+            let count = 1;
+            for (let k = 1; k < 4; k++) {
+              const nr = r + dr * k;
+              const nc = c + dc * k;
+              if (nr >= 0 && nr < C4_ROWS && nc >= 0 && nc < C4_COLS && c4Grid[nr][nc] === player) {
+                count++;
+              } else break;
+            }
+            if (count >= 4) return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function isFullC4() {
+      return c4Grid[0].every((v) => v !== 0);
+    }
+
+    function handleC4Click(col) {
+      if (!areGamesUnlocked() || c4Over) return;
+      if (dropPieceC4(col, 1) === -1) return;
+      renderC4();
+
+      if (checkWinC4(1)) {
+        c4Over = true;
+        document.getElementById("c4Status").textContent = "Bravo, tu as aligné 4 jetons rouges !";
+        return;
+      }
+      if (isFullC4()) {
+        c4Over = true;
+        document.getElementById("c4Status").textContent = "Grille pleine, match nul !";
         return;
       }
 
-      const bySubject = {};
-      let totalWeighted = 0;
-      let totalCoef = 0;
-
-      for (const n of notes) {
-        const val = Number(n.note);
-        const c = Number(n.coef);
-        totalWeighted += val * c;
-        totalCoef += c;
-        if (!bySubject[n.matiere]) bySubject[n.matiere] = { sum: 0, coef: 0 };
-        bySubject[n.matiere].sum += val * c;
-        bySubject[n.matiere].coef += c;
+      const validCols = [];
+      for (let c = 0; c < C4_COLS; c++) {
+        if (c4Grid[0][c] === 0) validCols.push(c);
       }
-
-      const mg = (totalWeighted / totalCoef).toFixed(2);
-      document.getElementById("mg-display").textContent = `${mg} / 20`;
-
-      const resume = Object.entries(bySubject)
-        .map(([mat, s]) => `${escapeHtml(mat)} : ${(s.sum / s.coef).toFixed(2)}`)
-        .join(" • ");
-      document.getElementById("moyennes-matieres").textContent = resume;
-    }
-
-    function renderDevoirs() {
-      const list = document.getElementById("devoirs-list");
-      list.innerHTML = devoirs.map(d => `
-        <div class="item">
-          <label style="display:flex; align-items:center; gap:10px; flex:1; cursor:pointer;">
-            <input type="checkbox" ${d.fait ? "checked" : ""} onchange="toggleDevoir('${d.id}', this.checked)" />
-            <span class="${d.fait ? "done-text" : ""}">
-              <strong>${escapeHtml(d.titre)}</strong> <span class="badge">${escapeHtml(d.matiere)}</span>
-              <span class="badge">${escapeHtml(d.creneau)}</span>
-            </span>
-          </label>
-          <button class="danger" onclick="deleteDevoir('${d.id}')">Suppr.</button>
-        </div>
-      `).join("") || "<p style='color:var(--muted)'>Aucun devoir prévu.</p>";
-    }
-
-    function renderGamesLock() {
-      const remaining = devoirs.filter(d => !d.fait).length;
-      const unlocked = devoirs.length > 0 && remaining === 0;
-
-      document.getElementById("games-locked").classList.toggle("hidden", unlocked);
-      document.getElementById("games-unlocked").classList.toggle("hidden", !unlocked);
-
-      if (!unlocked) {
-        document.getElementById("games-status").textContent = devoirs.length === 0
-          ? "Ajoute au moins un devoir puis coche-le comme terminé pour débloquer les jeux."
-          : `Il reste ${remaining} devoir(s) à terminer avant de pouvoir jouer.`;
+      if (validCols.length) {
+        const aiCol = validCols[Math.floor(Math.random() * validCols.length)];
+        dropPieceC4(aiCol, 2);
+        renderC4();
+        if (checkWinC4(2)) {
+          c4Over = true;
+          document.getElementById("c4Status").textContent = "L'ordi (Jaune) a gagné — retente !";
+        } else if (isFullC4()) {
+          c4Over = true;
+          document.getElementById("c4Status").textContent = "Grille pleine, match nul !";
+        }
       }
     }
 
-    let gameTimer = null;
-    let gameScore = 0;
-    let gameTime = 10;
+    function renderC4() {
+      const board = document.getElementById("c4Board");
+      board.innerHTML = "";
+      for (let r = 0; r < C4_ROWS; r++) {
+        for (let c = 0; c < C4_COLS; c++) {
+          const btn = document.createElement("button");
+          const v = c4Grid[r][c];
+          btn.className = `c4-cell ${v === 1 ? "c4-red" : v === 2 ? "c4-yellow" : ""}`;
+          btn.addEventListener("click", () => handleC4Click(c));
+          board.appendChild(btn);
+        }
+      }
+    }
 
-    function startOrHitGame() {
-      if (!gameTimer) {
-        gameScore = 0;
-        gameTime = 10;
-        document.getElementById("game-score").textContent = gameScore;
-        document.getElementById("game-time").textContent = gameTime;
-        gameTimer = setInterval(() => {
-          gameTime -= 1;
-          document.getElementById("game-time").textContent = gameTime;
-          if (gameTime <= 0) {
-            clearInterval(gameTimer);
-            gameTimer = null;
-            alert("Partie terminée ! Score final : " + gameScore);
-          }
-        }, 1000);
+    document.getElementById("c4RestartBtn").addEventListener("click", initC4);
+
+    // --- EXPORT CSV & PDF ---
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const { subjects, generalAverage } = computeAverages();
+      const lines = [
+        ["Type", "Matiere", "Titre_ou_Moment", "Valeur", "Details"],
+        ...state.grades.map((g) => [
+          "Note",
+          g.subject,
+          g.title,
+          `${g.value}/${g.max}`,
+          `Coeff ${g.coeff}${g.exempt ? " (Hors MG)" : ""}`
+        ]),
+        ...subjects.map((s) => [
+          "Moyenne matiere",
+          s.subject,
+          "",
+          `${s.average.toFixed(2)}/20`,
+          `Coeff total ${s.totalCoeff}`
+        ]),
+        [
+          "Moyenne generale",
+          "",
+          "",
+          generalAverage !== null ? `${generalAverage.toFixed(2)}/20` : "N/A",
+          `Objectif ${state.settings.goalMG.toFixed(2)}/20`
+        ],
+        ...state.tasks.map((t) => [
+          "Devoir",
+          t.subject,
+          `${t.slot} (${t.date})`,
+          t.done ? "Fait" : "A faire",
+          t.title
+        ])
+      ];
+
+      const csvContent = lines
+        .map((row) => row.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(";"))
+        .join("\n");
+
+      const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "PhilippineNote_bilan.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("printPdfBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // --- RÉGLAGES ---
+    function loadSettingsForm() {
+      document.getElementById("credStudentEmail").value = state.credentials.eleve.email;
+      document.getElementById("credStudentPass").value = state.credentials.eleve.password;
+      document.getElementById("credParentEmail").value = state.credentials.parent.email;
+      document.getElementById("credParentPass").value = state.credentials.parent.password;
+
+      document.getElementById("goalMgInput").value = state.settings.goalMG;
+      document.getElementById("mgCalculationMode").value = state.settings.mgMode;
+      document.getElementById("gameLockMode").value = state.settings.gameLockMode;
+
+      document.getElementById("parentNoteArea").value = state.parentNote || "";
+      document.getElementById("supabaseUrlInput").value = state.cloud.url || "";
+      document.getElementById("supabaseAnonKeyInput").value = state.cloud.anonKey || "";
+    }
+
+    document.getElementById("credentialsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.credentials.eleve = {
+        email: document.getElementById("credStudentEmail").value.trim(),
+        password: document.getElementById("credStudentPass").value
+      };
+      state.credentials.parent = {
+        email: document.getElementById("credParentEmail").value.trim(),
+        password: document.getElementById("credParentPass").value
+      };
+      if (state.session) {
+        state.session.email = state.credentials[state.session.role].email;
+      }
+      saveState();
+      renderApp();
+      alert("Identifiants mis à jour !");
+    });
+
+    document.getElementById("rulesForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.settings.goalMG = Math.min(20, Math.max(0, parseFloat(document.getElementById("goalMgInput").value) || 0));
+      state.settings.mgMode = document.getElementById("mgCalculationMode").value;
+      state.settings.gameLockMode = document.getElementById("gameLockMode").value;
+      saveState();
+      renderKPIs();
+      renderGrades();
+      renderGamesAccess();
+      alert("Règles enregistrées !");
+    });
+
+    document.getElementById("saveParentNoteBtn").addEventListener("click", () => {
+      state.parentNote = document.getElementById("parentNoteArea").value;
+      saveState();
+      alert("Note enregistrée.");
+    });
+
+    document.getElementById("cloudForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      state.cloud.url = document.getElementById("supabaseUrlInput").value.trim();
+      state.cloud.anonKey = document.getElementById("supabaseAnonKeyInput").value.trim();
+      saveState(false);
+      updateSyncBadge();
+      if (hasCloudConfig()) {
+        await pullFromCloud();
+        alert("Configuration Cloud enregistrée et synchronisée.");
       } else {
-        gameScore += 1;
-        document.getElementById("game-score").textContent = gameScore;
+        alert("Configuration Cloud effacée (retour en mode local).");
       }
+    });
+
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      if (confirm("Réinitialiser toutes les notes, devoirs, règles et identifiants par défaut ?")) {
+        state = structuredClone(defaultData);
+        saveState(false);
+        renderApp();
+      }
+    });
+
+    // --- RENDU GLOBAL ---
+    function renderKPIs() {
+      const { generalAverage } = computeAverages();
+      const remaining = state.tasks.filter((t) => !t.done).length;
+      const dueRemaining = state.tasks.filter((t) => !t.done && isTaskDue(t)).length;
+      const unlocked = areGamesUnlocked();
+      const goal = state.settings.goalMG;
+
+      document.getElementById("kpiMG").textContent =
+        generalAverage !== null ? `${generalAverage.toFixed(2)} / 20` : "-- / 20";
+
+      const goalDiffEl = document.getElementById("kpiGoalDiff");
+      if (generalAverage !== null) {
+        const diff = generalAverage - goal;
+        const sign = diff >= 0 ? "+" : "";
+        goalDiffEl.innerHTML = `Objectif ${goal.toFixed(2)} : <span class="${diff >= 0 ? "goal-above" : "goal-below"}">${sign}${diff.toFixed(2)}</span>`;
+      } else {
+        goalDiffEl.textContent = `Objectif : ${goal.toFixed(2)} / 20`;
+      }
+
+      document.getElementById("kpiTasks").textContent = remaining;
+      document.getElementById("kpiTasksSub").textContent =
+        dueRemaining > 0 ? `${dueRemaining} devoir(s) échu(s)` : "Aucun devoir échu";
+
+      document.getElementById("kpiGames").textContent = unlocked ? "Débloqués" : "Bloqués";
+      document.getElementById("kpiGamesRule").textContent =
+        state.settings.gameLockMode === "due_only"
+          ? "Règle : devoirs échus uniquement"
+          : "Règle : tous les devoirs";
+    }
+
+    function renderApp() {
+      if (!state.session) {
+        authScreen.classList.remove("hidden");
+        appScreen.classList.add("hidden");
+        return;
+      }
+
+      authScreen.classList.add("hidden");
+      appScreen.classList.remove("hidden");
+
+      document.getElementById("currentRoleBadge").textContent =
+        state.session.role === "parent" ? "Mode Parent" : "Mode Élève";
+      document.getElementById("currentUserEmail").textContent = state.session.email;
+
+      updateSyncBadge();
+      loadSettingsForm();
+      renderKPIs();
+      renderGrades();
+      renderTasks();
+      renderGamesAccess();
+      initSnake();
+      init2048();
+      initMemory();
+      initC4();
     }
 
     function escapeHtml(str) {
@@ -501,7 +2236,7 @@
         .replaceAll('"', "&quot;");
     }
 
-    init();
+    renderApp();
   </script>
 </body>
 </html>
